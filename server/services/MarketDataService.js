@@ -15,11 +15,21 @@ const FALLBACK_PRICES = generateFallbackPrices();
 // Valid NSE symbols for validation (union of fallback keys + registry symbols)
 const KNOWN_SYMBOLS = new Set([...Object.keys(FALLBACK_PRICES), ...getAllUniqueSymbols()]);
 
+// Alias map for NSE tickers that were renamed or demerged on Yahoo Finance
+const YAHOO_SYMBOL_ALIASES = {
+  'ZOMATO': 'ETERNAL.NS',
+  'TATAMOTORS': 'TMCV.NS',
+  'LTIM': 'LTM.NS',
+  'PVR': 'PVRINOX.NS',
+  'GMRINFRA': 'GMRAIRPORT.NS'
+};
+
 // Map UI tickers to Yahoo Finance symbols
 const getYahooSymbol = (ticker) => {
   if (ticker === 'NIFTY 50') return '^NSEI';
   if (ticker === 'SENSEX') return '^BSESN';
   if (ticker === 'BANKNIFTY') return '^NSEBANK';
+  if (YAHOO_SYMBOL_ALIASES[ticker]) return YAHOO_SYMBOL_ALIASES[ticker];
   if (ticker.includes('.NS') || ticker.includes('.BO') || ticker.includes('^') || ticker.includes('=')) return ticker;
   return `${ticker}.NS`;
 };
@@ -29,6 +39,7 @@ class MarketDataService {
     this.priceCache = new Map();
     this.historyCache = new Map();
     this.pollingInterval = null;
+    this.lastPollTime = 0;
 
     // ── Provider health tracking ──
     this.providerHealth = {
@@ -323,15 +334,13 @@ class MarketDataService {
 
     this.pollingInterval = setInterval(() => {
       // During market hours: normal polling
-      // Outside market hours: reduced polling (30s) to conserve API quota
-      const _effectiveInterval = this.isMarketOpen() ? intervalMs : 30000;
-
-      // If we're in reduced mode and haven't waited enough, skip
+      // Outside market hours: reduced polling (25s) to conserve API quota,
+      // tracked independently of batch fetches so index polling is not starved.
       if (!this.isMarketOpen()) {
-        const lastFetch = this.providerHealth.lastSuccessTime;
-        if (Date.now() - lastFetch < 25000) return; // Wait at least 25s outside hours
+        if (Date.now() - this.lastPollTime < 25000) return;
       }
 
+      this.lastPollTime = Date.now();
       this.fetchLiveQuotes(symbols);
     }, intervalMs);
 

@@ -191,7 +191,7 @@ router.get('/stock/:tickerId', cacheEndpoint(10), async (req, res) => {
     
     // Fetch live and historical data securely from centralized engine
     let cachedData = MarketDataService.priceCache.get(cleanTicker);
-    if (!cachedData) {
+    if (!cachedData || cachedData.source === 'fallback' || MarketDataService.isPriceStale(cleanTicker, 60000)) {
       // Fetch it synchronously/await it so we actually get the live quote instead of the fallback!
       await MarketDataService.fetchLiveQuotes([cleanTicker]);
       cachedData = MarketDataService.priceCache.get(cleanTicker);

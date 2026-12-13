@@ -700,7 +700,7 @@ setInterval(async () => {
 // ═══════════════════════════════════════════════════════════
 // Declared at module scope so the startup log can read it on every instance.
 const indexTickers = ['NIFTY 50', 'SENSEX', 'BANKNIFTY'];
-const activeTickers = [...indexTickers, ...getAllUniqueSymbols()];
+const activeTickers = [...new Set([...indexTickers, ...getAllUniqueSymbols(), 'ZOMATO'])];
 
 if (IS_TIMER_LEADER) {
 
