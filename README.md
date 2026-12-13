@@ -6,9 +6,10 @@ Tradox is an AI-powered stock prediction, market analysis, and portfolio intelli
 
 ## Architecture Overview
 
-Tradox is structured as a decoupled monorepo:
-1. **Frontend**: Located in the root directory. Powered by **React 19**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
-2. **Backend**: Located in the `/server` directory. Powered by **Express.js**, **MongoDB**, **Socket.IO**, and **Vitest** for running unit/integration suites.
+Tradox is structured into three main directories:
+1. **Frontend (`client/`)**: Located in the `/client` directory. Powered by **React 19**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
+2. **Backend (`server/`)**: Located in the `/server` directory. Powered by **Express.js**, **MongoDB**, **Socket.IO**, and **Vitest** for running unit/integration suites.
+3. **Others (`others/`)**: Located in the `/others` directory. Contains smart contracts (`contracts/`, `scripts/`, `hardhat.config.cjs`), Docker/PM2/Nginx/monitoring configs, and project utilities.
 
 ---
 
@@ -38,13 +39,13 @@ Ensure your `.env` contains:
 - `GEMINI_API_KEY`: Google Gemini AI API key for AI Copilot (optional for offline mode)
 
 #### Frontend Environment Setup
-In the root directory, configure the API target if necessary. By default, the application is pre-configured to point to `http://localhost:8000`.
+In the `client` directory, configure the API target if necessary. By default, the application is pre-configured to point to `http://localhost:8000`.
 
 ---
 
 ### 2. Backend Installation and Setup
 
-Navigate to the backend directory, install the required node packages, and run the developer server:
+Navigate to the `server` directory, install the required node packages, and run the developer server:
 
 ```bash
 cd server
@@ -64,11 +65,10 @@ npm run test
 
 ### 3. Frontend Installation and Setup
 
-From the root directory of the project, install the dependencies and boot up the Vite dev server:
+Navigate to the `client` directory, install the dependencies, and boot up the Vite dev server:
 
 ```bash
-# Navigate to project root if you are in server/
-cd .. 
+cd client
 npm install
 npm run dev
 ```
@@ -80,9 +80,11 @@ npm run dev
 ## Common Developer Operations
 
 ### Linters & Build Verifications
-Before submitting pull requests or deploying, verify that there are no lints or build errors:
+From the `client` directory, verify that there are no lint or build errors before submitting pull requests or deploying:
 
 ```bash
+cd client
+
 # Run lint check
 npm run lint
 
@@ -100,4 +102,4 @@ npm run preview
 - **Frontend**: React 19, Vite, Tailwind CSS, Recharts, Framer Motion, Axios
 - **Backend**: Node.js, Express.js, MongoDB, Socket.IO, Winston Logger
 - **Testing**: Vitest (backend)
-- **Deployment & Process Management**: Docker, PM2 (ecosystem configuration included)
+- **Deployment & Process Management**: Docker, PM2 (configs located in `others/`)
