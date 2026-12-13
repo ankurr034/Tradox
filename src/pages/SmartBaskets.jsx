@@ -82,18 +82,18 @@ export default function SmartBaskets() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8"
         style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.12), rgba(236,72,153,0.08))' }}
       >
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
         <div className="relative">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-pink-500 flex items-center justify-center shadow-xl shadow-amber-500/20">
-              <ShoppingBag className="w-7 h-7 text-white" />
+            <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-pink-500 flex items-center justify-center shadow-xl shadow-amber-500/20 shrink-0">
+              <ShoppingBag className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-white">Smart Baskets</h1>
-              <p className="text-zinc-400 text-sm">Thematic one-click investing — diversify in seconds</p>
+              <h1 className="text-2xl sm:text-3xl font-black text-white">Smart Baskets</h1>
+              <p className="text-zinc-400 text-xs sm:text-sm">Thematic one-click investing — diversify in seconds</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-3 mt-4">
@@ -214,16 +214,16 @@ export default function SmartBaskets() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-lg bg-[#0d0d12] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg bg-[#0d0d12] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
               onClick={e => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-white/[0.04]">
+              <div className="p-4 sm:p-6 border-b border-white/[0.04] shrink-0">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl">{selectedBasket.icon}</span>
+                    <span className="text-2xl sm:text-3xl">{selectedBasket.icon}</span>
                     <div>
-                      <h3 className="text-xl font-bold text-white">{selectedBasket.name}</h3>
+                      <h3 className="text-lg sm:text-xl font-bold text-white">{selectedBasket.name}</h3>
                       <p className="text-xs text-zinc-500">{selectedBasket.stocks.length} stocks • {selectedBasket.risk} Risk</p>
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export default function SmartBaskets() {
 
               {buyResult ? (
                 /* Success State */
-                <div className="p-8 text-center">
+                <div className="p-6 sm:p-8 text-center overflow-y-auto custom-scrollbar">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-4">
                     <Check size={32} className="text-emerald-400" />
                   </div>
@@ -261,7 +261,7 @@ export default function SmartBaskets() {
                 </div>
               ) : (
                 /* Investment Form */
-                <div className="p-6 space-y-6">
+                <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto custom-scrollbar">
                   {/* Stock Allocation */}
                   <div>
                     <h4 className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-3">Stock Allocation</h4>

@@ -87,7 +87,7 @@ export default function Profile() {
           <div className="text-center md:text-left space-y-6 flex-1">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <h1 className="text-4xl font-black text-white tracking-tight">{getDisplayName(userDetails)}</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">{getDisplayName(userDetails)}</h1>
                 <div className={`px-3 py-1 rounded-full border text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2 ${isKycVerified ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-amber-500/10 border-amber-500/20 text-amber-500'}`}>
                    {isKycVerified ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />}
                    {userDetails.kyc_status}
@@ -155,7 +155,7 @@ export default function Profile() {
       {activeTab === 'overview' ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
          <div className="lg:col-span-2 space-y-8">
-            <div className="glass-panel p-10 relative overflow-hidden group">
+            <div className="glass-panel p-5 sm:p-8 md:p-10 relative overflow-hidden group">
                <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-[60px] group-hover:bg-primary/10 transition-all" />
                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10 pb-6 border-b border-white/[0.06]">
                   <div className="flex items-center gap-4">
@@ -176,7 +176,7 @@ export default function Profile() {
                </div>
 
                 {!isKycVerified && (
-                  <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-amber-500/5 border border-amber-500/10 rounded-[32px] mb-10">
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 p-4 sm:p-6 md:p-8 bg-amber-500/5 border border-amber-500/10 rounded-2xl sm:rounded-[32px] mb-6 sm:mb-10">
                     <div className="flex items-center gap-4 text-amber-500">
                       <AlertCircle className="w-8 h-8" />
                       <div>
@@ -230,7 +230,7 @@ export default function Profile() {
                   </div>
                </div>
 
-               <div className="p-5 sm:p-8 bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/[0.08] rounded-2xl sm:rounded-[32px] flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
+               <div className="p-4 sm:p-6 md:p-8 bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/[0.08] rounded-2xl sm:rounded-[32px] flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
                   <div className="w-20 h-20 bg-secondary text-black rounded-3xl flex items-center justify-center font-black text-3xl shadow-xl shadow-secondary/20 shrink-0">
                      {kycDetails.bank_name?.charAt(0) || 'B'}
                   </div>
@@ -257,7 +257,7 @@ export default function Profile() {
          </div>
 
          <div className="space-y-6">
-            <div className="glass-panel p-8 space-y-6">
+            <div className="glass-panel p-4 sm:p-6 md:p-8 space-y-6">
                <h3 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] flex items-center gap-2">
                   <Activity size={16} /> Strategy Matrix
                </h3>
@@ -274,7 +274,7 @@ export default function Profile() {
                ))}
             </div>
 
-            <div className="glass-panel p-8 bg-gradient-to-br from-primary/10 to-transparent border-primary/20 relative overflow-hidden group">
+            <div className="glass-panel p-4 sm:p-6 md:p-8 bg-gradient-to-br from-primary/10 to-transparent border-primary/20 relative overflow-hidden group">
                <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-primary/20 rounded-full blur-[40px] group-hover:scale-125 transition-transform" />
                <Zap className="w-8 h-8 text-primary mb-4" />
                <h4 className="text-lg font-black text-white">Upgrade to Pro+</h4>

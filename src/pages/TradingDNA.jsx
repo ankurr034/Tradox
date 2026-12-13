@@ -42,28 +42,28 @@ export default function TradingDNA() {
   return (
     <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-8">
       {/* Hero Header */}
-      <motion.div variants={fadeUp} className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#0d0806] via-surface to-surface p-8 md:p-12">
+      <motion.div variants={fadeUp} className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#0d0806] via-surface to-surface p-4 sm:p-8 md:p-12">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[180px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-violet-500/5 rounded-full blur-[120px] pointer-events-none" />
         
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-8">
-          <div className="flex items-center gap-5">
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/20 flex items-center justify-center text-4xl shadow-2xl shadow-amber-500/10">
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-8">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/20 flex items-center justify-center text-3xl sm:text-4xl shadow-2xl shadow-amber-500/10 shrink-0">
               {data.personality?.emoji || '🧬'}
             </div>
             <div>
-              <div className="flex items-center gap-3 mb-1">
-                <h1 className="text-3xl md:text-4xl font-black text-white">Trading DNA</h1>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">Trading DNA</h1>
                 <span className={`text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest bg-${scoreColor}-500/10 text-${scoreColor}-400 border border-${scoreColor}-500/20`}>
                   {data.skill_score_label}
                 </span>
               </div>
-              <p className="text-zinc-500 text-sm">Your personalized trading identity, skills & analytics</p>
+              <p className="text-zinc-500 text-xs sm:text-sm">Your personalized trading identity, skills & analytics</p>
             </div>
           </div>
           
           {/* Level Badge */}
-          <div className="ml-auto flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+          <div className="w-full sm:w-auto ml-0 md:ml-auto flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
             <div className="text-3xl">{data.level?.current?.icon}</div>
             <div>
               <p className="text-sm font-black text-white">{data.level?.current?.name}</p>
@@ -134,7 +134,7 @@ export default function TradingDNA() {
       </div>
 
       {/* Core Stats */}
-      <motion.div variants={fadeUp} className="grid grid-cols-3 md:grid-cols-6 gap-3">
+      <motion.div variants={fadeUp} className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3">
         {[
           { label: 'Total Trades', value: data.stats?.total_trades, icon: <BarChart2 className="w-4 h-4" />, color: 'sky' },
           { label: 'Win Rate', value: `${data.stats?.win_rate}%`, icon: <Target className="w-4 h-4" />, color: 'emerald' },
@@ -158,7 +158,7 @@ export default function TradingDNA() {
           <h3 className="text-xs font-black text-white uppercase tracking-widest mb-5 flex items-center gap-2">
             <Flame className="w-4 h-4 text-orange-400" /> Trading Streaks
           </h3>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4">
             <div className="text-center p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
               <div className="flex items-center justify-center gap-1 mb-2">
                 {data.streaks?.current_type === 'WIN' ? 

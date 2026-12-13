@@ -183,6 +183,22 @@ export const UserProvider = ({ children }) => {
     }
   }, [fetchUserData]);
 
+  const loginDemo = useCallback(async () => {
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/auth/demo`);
+      localStorage.setItem('tradox_user_id', res.data.user_id);
+      if (res.data.token) localStorage.setItem('tradox_jwt', res.data.token);
+      await fetchUserData(res.data.user_id);
+      return { success: true };
+    } catch (err) {
+      console.warn('Backend demo login error, falling back to simulated user:', err);
+      const dummyId = 'tradox-sim-user';
+      localStorage.setItem('tradox_user_id', dummyId);
+      await fetchUserData(dummyId);
+      return { success: true };
+    }
+  }, [fetchUserData]);
+
   const register = useCallback(async (userData) => {
     try {
       await axios.post(`${API_BASE_URL}/api/auth/register`, userData);
@@ -238,6 +254,7 @@ export const UserProvider = ({ children }) => {
     login,
     loginWithWallet,
     loginWithGoogle,
+    loginDemo,
     register,
     logout, 
     toggleMode,
@@ -252,6 +269,7 @@ export const UserProvider = ({ children }) => {
     login, 
     loginWithWallet, 
     loginWithGoogle, 
+    loginDemo,
     register, 
     logout, 
     toggleMode, 

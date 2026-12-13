@@ -108,22 +108,22 @@ export default function Heatmap() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8 border border-white/5"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8 border border-white/5"
         style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.05), rgba(16,185,129,0.05))' }}
       >
         <div className="relative flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-xl">
-              <BarChart3 className="w-7 h-7 text-white" />
+            <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-xl shrink-0">
+              <BarChart3 className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-white flex items-center gap-3">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white flex flex-wrap items-center gap-2 sm:gap-3">
                  Advanced Market Heatmap
                  <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-md uppercase tracking-widest font-bold border border-emerald-500/20 flex items-center gap-1">
                     <Activity className="w-3 h-3" /> Live D3 Engine
                  </span>
               </h1>
-              <p className="text-zinc-400 text-sm mt-1">Real-time institutional market heatmap with complete index coverage.</p>
+              <p className="text-zinc-400 text-xs sm:text-sm mt-1">Real-time institutional market heatmap with complete index coverage.</p>
             </div>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function Heatmap() {
 
       {/* Market Breadth */}
       {data?.breadth && (
-        <div className="grid grid-cols-3 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass-panel p-4 text-center border-t-2 border-t-emerald-500">
             <p className="text-2xl font-black text-emerald-400 font-mono-data">{data.breadth.advancers}</p>
             <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Advancers</p>
@@ -201,8 +201,8 @@ export default function Heatmap() {
       )}
 
       {/* D3 Treemap Container */}
-      <div className="glass-panel p-2 md:p-6 overflow-hidden">
-         <div className="flex items-center justify-between mb-4 px-2">
+      <div className="glass-panel p-2 sm:p-4 md:p-6 overflow-hidden">
+         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 px-2">
              <div className="flex items-center gap-4">
                  <span className="text-sm font-bold text-white">{INDEX_OPTIONS.find(o => o.key === activeIndex)?.label || 'NIFTY 50'} Breakdown</span>
                  <div className="flex items-center gap-1.5 px-2 py-1 bg-amber-500/10 rounded border border-amber-500/20">

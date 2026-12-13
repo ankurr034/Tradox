@@ -168,7 +168,7 @@ export default function CopyTrading() {
                 <p className="text-xs text-zinc-500 mb-4 line-clamp-1">{trader.bio}</p>
                 
                 {/* Stats Row */}
-                <div className="grid grid-cols-5 gap-2 mb-4">
+                <div className="grid grid-cols-3 xs:grid-cols-5 gap-2 mb-4">
                   {[
                     { label: 'Win Rate', value: `${trader.win_rate}%`, color: trader.win_rate > 65 ? 'text-emerald-400' : 'text-white' },
                     { label: 'Trades', value: trader.total_trades, color: 'text-white' },
@@ -287,7 +287,7 @@ export default function CopyTrading() {
             className="fixed inset-0 z-[200] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setFollowModal(null)} />
             <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-              className="relative bg-[#0a0a0f] border border-cyan-500/20 rounded-3xl p-8 max-w-md w-full shadow-[0_0_60px_rgba(6,182,212,0.1)]">
+              className="relative bg-[#0a0a0f] border border-cyan-500/20 rounded-3xl p-5 sm:p-8 max-w-md w-full shadow-[0_0_60px_rgba(6,182,212,0.1)] max-h-[90vh] overflow-y-auto custom-scrollbar">
               
               <h2 className="text-xl font-black text-white mb-2 flex items-center gap-3">
                 <UserPlus size={20} className="text-cyan-400" />

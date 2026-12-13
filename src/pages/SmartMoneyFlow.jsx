@@ -77,28 +77,28 @@ export default function SmartMoneyFlow() {
       </div>
 
       {/* AI Signal Banner */}
-      <div className={`rounded-2xl border p-6 flex items-center gap-6 ${
+      <div className={`rounded-2xl border p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 ${
         data.ai_signal?.includes('ACCUMULATION') || data.ai_signal?.includes('RALLY') ? 'bg-emerald-500/5 border-emerald-500/20' :
         data.ai_signal?.includes('EXODUS') ? 'bg-red-500/5 border-red-500/20' : 'bg-amber-500/5 border-amber-500/20'
       }`}>
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
+        <div className={`w-12 sm:w-14 h-12 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 ${
           data.ai_signal?.includes('ACCUMULATION') || data.ai_signal?.includes('RALLY') ? 'bg-emerald-500/15' :
           data.ai_signal?.includes('EXODUS') ? 'bg-red-500/15' : 'bg-amber-500/15'
         }`}>
-          <Zap className={`w-7 h-7 ${
+          <Zap className={`w-6 sm:w-7 h-6 sm:h-7 ${
             data.ai_signal?.includes('ACCUMULATION') || data.ai_signal?.includes('RALLY') ? 'text-emerald-400' :
             data.ai_signal?.includes('EXODUS') ? 'text-red-400' : 'text-amber-400'
           }`} />
         </div>
         <div className="flex-1">
-          <h3 className="text-lg font-black text-white">{data.ai_signal}</h3>
-          <p className="text-sm text-zinc-400 mt-1">{data.ai_detail}</p>
+          <h3 className="text-base sm:text-lg font-black text-white">{data.ai_signal}</h3>
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">{data.ai_detail}</p>
         </div>
         <div className="live-dot" />
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {[
           { label: 'FII Net Flow', value: `₹${Math.abs(data.summary?.total_fii_net).toLocaleString()} Cr`, positive: data.summary?.total_fii_net >= 0, trend: data.summary?.fii_trend, icon: <Globe className="w-4 h-4" />, color: 'sky' },
           { label: 'DII Net Flow', value: `₹${Math.abs(data.summary?.total_dii_net).toLocaleString()} Cr`, positive: data.summary?.total_dii_net >= 0, trend: data.summary?.dii_trend, icon: <Building className="w-4 h-4" />, color: 'amber' },

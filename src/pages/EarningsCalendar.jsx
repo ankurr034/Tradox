@@ -111,11 +111,11 @@ export default function EarningsCalendar() {
               transition={{ delay: i * 0.03 }} className="glass-panel overflow-hidden">
               
               {/* Main Row */}
-              <div className="flex items-center gap-4 p-5 cursor-pointer hover:bg-white/[0.01] transition-all"
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-4 sm:p-5 cursor-pointer hover:bg-white/[0.01] transition-all"
                 onClick={() => setExpandedEntry(isExpanded ? null : entry.symbol)}>
                 
                 {/* Date */}
-                <div className="w-16 text-center shrink-0">
+                <div className="w-16 text-left sm:text-center shrink-0">
                   <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest">
                     {new Date(entry.earnings_date).toLocaleDateString('en-IN', { month: 'short' })}
                   </p>
@@ -125,7 +125,7 @@ export default function EarningsCalendar() {
                   <p className="text-[9px] font-bold text-zinc-700 uppercase">{entry.earnings_time}</p>
                 </div>
 
-                <div className="w-px h-12 bg-white/[0.06]" />
+                <div className="hidden sm:block w-px h-12 bg-white/[0.06]" />
 
                 {/* Company Info */}
                 <div className="flex-1 min-w-0">
@@ -177,7 +177,7 @@ export default function EarningsCalendar() {
                     exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/[0.04]">
                     <div className="p-6">
                       <h4 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">Historical Earnings Surprises</h4>
-                      <div className="grid grid-cols-4 gap-3">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3">
                         {entry.historical_surprises.map((s, si) => (
                           <div key={si} className={`p-4 rounded-xl border ${s.beat ? 'bg-emerald-500/[0.03] border-emerald-500/10' : 'bg-rose-500/[0.03] border-rose-500/10'}`}>
                             <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">{s.quarter}</p>

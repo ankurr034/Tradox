@@ -107,7 +107,7 @@ export default function SentimentRadar() {
         <h2 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
           <Flame size={14} className="text-orange-400" /> Trending on Social Media
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3">
           {data?.trending?.map((stock, i) => {
             const config = TREND_CONFIG[stock.trend] || TREND_CONFIG.STABLE;
             return (
@@ -193,7 +193,7 @@ export default function SentimentRadar() {
                       className="text-xs font-bold text-zinc-500 hover:text-white px-3 py-1.5 bg-white/[0.04] rounded-lg border border-white/[0.06]">CLOSE</button>
                   </div>
                   
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     <div className="bg-white/[0.03] rounded-xl p-4 border border-white/[0.04]">
                       <p className="text-[9px] font-black text-zinc-600 uppercase tracking-widest mb-1">Overall Score</p>
                       <p className="text-2xl font-black text-pink-400 font-mono-data">{detail.overall_score}</p>

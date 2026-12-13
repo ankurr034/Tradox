@@ -84,8 +84,8 @@ export default function CommandBar() {
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
             className="relative w-full max-w-2xl bg-[#0a0f1a] border border-white/[0.1] rounded-2xl sm:rounded-[32px] shadow-[0_50px_100px_rgba(0,0,0,0.8)] overflow-hidden"
           >
-            <div className="flex items-center px-6 py-5 border-b border-white/[0.08] bg-white/[0.02]">
-              <Search className="w-5 h-5 text-zinc-500 mr-4" />
+            <div className="flex items-center px-4 sm:px-6 py-3.5 sm:py-5 border-b border-white/[0.08] bg-white/[0.02]">
+              <Search className="w-5 h-5 text-zinc-500 mr-3 sm:mr-4 shrink-0" />
               <input 
                 ref={inputRef}
                 type="text" 
@@ -93,15 +93,15 @@ export default function CommandBar() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent border-none outline-none text-white text-lg font-medium placeholder:text-zinc-700"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-white text-base sm:text-lg font-medium placeholder:text-zinc-700"
               />
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                  <span className="px-2 py-1 bg-white/[0.04] border border-white/10 rounded text-[10px] font-black text-zinc-500">ESC</span>
                  <X className="w-4 h-4 text-zinc-700 cursor-pointer hover:text-white" onClick={() => setIsOpen(false)} />
               </div>
             </div>
 
-            <div className="max-h-[400px] overflow-y-auto p-3 custom-scrollbar">
+            <div className="max-h-[60vh] sm:max-h-[400px] overflow-y-auto p-2 sm:p-3 custom-scrollbar">
               {filteredActions.length > 0 ? (
                 <div className="space-y-1">
                   <p className="px-4 py-2 text-[10px] font-black text-zinc-600 uppercase tracking-widest">Available Actions</p>
@@ -136,8 +136,8 @@ export default function CommandBar() {
               )}
             </div>
 
-            <div className="bg-white/[0.02] px-6 py-3 border-t border-white/[0.08] flex items-center justify-between">
-               <div className="flex items-center gap-4 text-[10px] font-black text-zinc-600 uppercase tracking-widest">
+            <div className="bg-white/[0.02] px-4 sm:px-6 py-2.5 sm:py-3 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[10px] font-black text-zinc-600 uppercase tracking-widest">
                   <span className="flex items-center gap-1.5"><Command size={12} /> Search Alpha</span>
                   <span className="flex items-center gap-1.5"><Zap size={12} /> AI Tradox</span>
                </div>

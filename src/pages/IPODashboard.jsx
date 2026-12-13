@@ -65,7 +65,7 @@ export default function IPODashboard() {
 
       {/* Stats */}
       {stats && (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: 'Open Now', value: stats.total_open, color: 'text-emerald-400', icon: <CheckCircle2 size={16} /> },
             { label: 'Upcoming', value: stats.total_upcoming, color: 'text-blue-400', icon: <Clock size={16} /> },
@@ -103,7 +103,7 @@ export default function IPODashboard() {
               className={`glass-panel p-6 hover:border-white/10 transition-all cursor-pointer ${selectedIPO === ipo.id ? 'border-primary/30' : ''}`}
               onClick={() => setSelectedIPO(selectedIPO === ipo.id ? null : ipo.id)}>
               
-              <div className="flex items-start justify-between mb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-4">
                 <div className="flex items-start gap-4">
                   <div className={`w-14 h-14 rounded-2xl ${sc.bg} flex items-center justify-center shrink-0`}>
                     <span className="text-2xl">{ipo.sector === 'Technology' ? '💻' : ipo.sector === 'Renewable Energy' ? '☀️' : ipo.sector === 'Fintech' ? '💳' : ipo.sector === 'Agriculture' ? '🌾' : '🏥'}</span>
@@ -122,14 +122,14 @@ export default function IPODashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <p className="text-xl font-black text-white">{ipo.price_band}</p>
                   <p className={`text-sm font-bold ${ipo.gmp_value > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{ipo.gmp}</p>
                 </div>
               </div>
 
               {/* Key Info Row */}
-              <div className="grid grid-cols-4 gap-3 mb-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 {[
                   { l: 'Issue Size', v: ipo.issue_size },
                   { l: 'Lot Size', v: `${ipo.lot_size} shares` },
@@ -144,7 +144,7 @@ export default function IPODashboard() {
               </div>
 
               {/* Subscription Status */}
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
                 <p className="text-[9px] font-black text-zinc-600 uppercase tracking-widest shrink-0">Subscription:</p>
                 {Object.entries(ipo.subscription).map(([cat, val]) => (
                   <span key={cat} className={`text-xs font-bold px-3 py-1 rounded-lg ${val !== '—' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-white/[0.03] text-zinc-600'}`}>

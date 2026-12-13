@@ -122,7 +122,7 @@ export default function OptionsBuilder() {
         <h2 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
           <Zap size={14} className="text-orange-400" /> Quick Strategies
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 xs:grid-cols-2 md:grid-cols-5 gap-2.5 sm:gap-3">
           {templates.map((t, i) => (
             <motion.button key={t.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
@@ -166,8 +166,8 @@ export default function OptionsBuilder() {
             </div>
           </div>
           
-          <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
-            <table className="w-full text-xs">
+          <div className="overflow-x-auto min-w-0 max-w-full max-h-[500px] overflow-y-auto">
+            <table className="w-full min-w-[550px] text-xs">
               <thead className="sticky top-0 bg-surface z-10">
                 <tr className="border-b border-white/[0.04]">
                   {(chainView !== 'puts') && (

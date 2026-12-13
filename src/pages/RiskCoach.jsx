@@ -137,24 +137,24 @@ export default function RiskCoach() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-black text-white flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border border-violet-500/20 flex items-center justify-center">
-                <Shield className="w-6 h-6 text-violet-400" />
+            <h1 className="text-xl sm:text-3xl font-black text-white flex items-center gap-3">
+              <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border border-violet-500/20 flex items-center justify-center shrink-0">
+                <Shield className="w-5 sm:w-6 h-5 sm:h-6 text-violet-400" />
               </div>
               AI Risk Coach
             </h1>
-            <p className="text-zinc-500 mt-2 text-sm">Bloomberg-grade portfolio intelligence and behavioral diagnostics.</p>
+            <p className="text-zinc-500 mt-2 text-xs sm:text-sm">Bloomberg-grade portfolio intelligence and behavioral diagnostics.</p>
           </div>
-          <button onClick={fetchRiskReport} className="flex items-center gap-2 px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all">
-            <RefreshCw size={14} /> Re-Audit
+          <button onClick={fetchRiskReport} className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-xl text-xs font-bold text-zinc-400 hover:text-white transition-all shrink-0">
+            <RefreshCw size={14} /> <span className="hidden xs:inline">Re-Audit</span>
           </button>
         </div>
 
         {/* Dashboard Panels */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
           
           {/* Health Score & Diagnostics */}
-          <div className="glass-panel p-8 flex flex-col items-center justify-center text-center space-y-6 relative overflow-hidden">
+          <div className="glass-panel p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center text-center space-y-6 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[200px] h-[200px] rounded-full blur-[80px] pointer-events-none" style={{ background: `${healthColor}08` }} />
             
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -163,26 +163,26 @@ export default function RiskCoach() {
 
             {/* Health Ring */}
             <div className="relative shrink-0">
-              <svg className="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+              <svg className="w-32 sm:w-40 h-32 sm:h-40 -rotate-90" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="8" />
                 <circle cx="60" cy="60" r="54" fill="none" stroke={healthColor} strokeWidth="8" strokeLinecap="round"
                   strokeDasharray={`${healthScore * 3.39} 339`} />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-black text-white">{healthScore}</span>
+                <span className="text-3xl sm:text-4xl font-black text-white">{healthScore}</span>
                 <span className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: healthColor }}>Score</span>
               </div>
             </div>
 
             {/* Downside details */}
-            <div className="grid grid-cols-3 gap-4 w-full pt-4 border-t border-white/[0.06] text-center">
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4 w-full pt-4 border-t border-white/[0.06] text-center">
               <div>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Beta</p>
-                <p className="text-lg font-black font-mono-data text-white">{riskData.beta || '1.0'}</p>
+                <p className="text-base sm:text-lg font-black font-mono-data text-white">{riskData.beta || '1.0'}</p>
               </div>
               <div>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Volatility</p>
-                <p className="text-lg font-black font-mono-data text-white">{riskData.volatility_score || '0'}%</p>
+                <p className="text-base sm:text-lg font-black font-mono-data text-white">{riskData.volatility_score || '0'}%</p>
               </div>
               <div>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">VaR (95%)</p>
@@ -192,7 +192,7 @@ export default function RiskCoach() {
           </div>
 
           {/* Behavioral Radar Map */}
-          <div className="glass-panel p-6 flex flex-col justify-between">
+          <div className="glass-panel p-4 sm:p-6 flex flex-col justify-between">
             <div>
               <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
                 <Activity className="w-5 h-5 text-emerald-400" /> Behavioral Analytics
@@ -212,7 +212,7 @@ export default function RiskCoach() {
           </div>
 
           {/* AI Risk Summary Card */}
-          <div className="glass-panel p-6 flex flex-col justify-between relative overflow-hidden">
+          <div className="glass-panel p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
             <div className="absolute -top-10 -right-10 w-[150px] h-[150px] bg-gradient-to-br from-violet-500/10 to-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
             <div>
               <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">

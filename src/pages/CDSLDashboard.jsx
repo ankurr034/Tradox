@@ -92,9 +92,9 @@ export default function CDSLDashboard() {
               <RefreshCw className={`w-4 h-4 text-zinc-600 ${loading ? 'animate-spin' : ''}`} />
             </button>
           </h1>
-          <p className="text-sm text-zinc-500 mt-1 ml-[52px]">Managing demat authorizations for {user?.full_name || user?.username}</p>
+          <p className="text-sm text-zinc-500 mt-1 sm:ml-[52px]">Managing demat authorizations for {user?.full_name || user?.username}</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <button 
             onClick={() => setBulkMode(!bulkMode)}
             className={`flex items-center gap-2 text-xs font-black px-4 py-2.5 rounded-xl border uppercase tracking-widest transition-all ${
@@ -134,7 +134,7 @@ export default function CDSLDashboard() {
                   </span>
                 </div>
                 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                   {[
                     { label: 'DP ID', value: demat.dp_id, copyable: true },
                     { label: 'BO ID (Client)', value: demat.bo_id, copyable: true },
@@ -238,8 +238,8 @@ export default function CDSLDashboard() {
                 </Link>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto min-w-0 max-w-full">
+                <table className="w-full min-w-[650px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest">
                       {bulkMode && <th className="py-4 px-5 font-bold w-10"></th>}
@@ -327,8 +327,8 @@ export default function CDSLDashboard() {
                 <p className="text-sm text-zinc-600 mt-1">Authorization records will appear here after T-PIN verification</p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto min-w-0 max-w-full">
+                <table className="w-full min-w-[650px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest">
                       <th className="py-4 px-5 font-bold">DIS Slip No.</th>

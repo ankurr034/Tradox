@@ -129,17 +129,17 @@ export default function AICopilot() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8"
         style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.15), rgba(0,212,170,0.08))' }}
       >
         <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-[100px]" />
-        <div className="relative flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-xl shadow-purple-500/20">
-            <Bot className="w-8 h-8 text-white" />
+        <div className="relative flex items-center gap-3 sm:gap-4">
+          <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-xl shadow-purple-500/20 shrink-0">
+            <Bot className="w-6 sm:w-8 h-6 sm:h-8 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-white mb-1">AI Trade Copilot</h1>
-            <p className="text-zinc-400 text-sm">Ask anything about stocks — get instant AI-powered analysis, targets & sentiment</p>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white mb-1">AI Trade Copilot</h1>
+            <p className="text-zinc-400 text-xs sm:text-sm">Ask anything about stocks — get instant AI-powered analysis, targets & sentiment</p>
           </div>
           <div className="ml-auto hidden md:flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-xl">
             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -152,7 +152,7 @@ export default function AICopilot() {
         {/* Chat Area */}
         <div className="lg:col-span-3 glass-panel flex flex-col" style={{ minHeight: '65vh' }}>
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6" style={{ maxHeight: '55vh' }}>
+          <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6" style={{ maxHeight: '55vh' }}>
             {messages.length === 0 && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -166,7 +166,7 @@ export default function AICopilot() {
                 <p className="text-zinc-500 text-sm max-w-md mb-8">
                   Ask me about any stock — buy/sell analysis, price targets, risk assessment, technical analysis, or market sentiment.
                 </p>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-2xl">
+                <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl">
                   {SUGGESTIONS.map((s, i) => (
                     <button
                       key={i}

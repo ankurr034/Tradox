@@ -172,7 +172,7 @@ export default function Screener() {
 
          <button 
            onClick={fetchStocks}
-           className="px-6 py-3 bg-amber-500 text-black font-black uppercase tracking-widest rounded-xl hover:bg-amber-400 transition-all ml-auto shadow-lg shadow-amber-500/20"
+           className="w-full sm:w-auto px-6 py-3 bg-amber-500 text-black font-black uppercase tracking-widest rounded-xl hover:bg-amber-400 transition-all sm:ml-auto shadow-lg shadow-amber-500/20"
          >
             Live Scan
          </button>
@@ -186,8 +186,8 @@ export default function Screener() {
                <p className="text-zinc-600 font-bold uppercase tracking-widest text-xs">Scanning 5,000+ NSE scripts...</p>
             </div>
          ) : (
-            <div className="overflow-x-auto">
-               <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+               <table className="w-full min-w-[700px] text-left border-collapse">
                    <thead>
                       <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest select-none">
                          <th className="py-5 px-8 font-bold cursor-pointer hover:text-white transition-colors" onClick={() => handleSort('symbol')}>

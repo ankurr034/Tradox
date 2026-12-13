@@ -103,25 +103,25 @@ export default function OrderBook() {
               <RefreshCw className={`w-4 h-4 text-zinc-600 ${loading ? 'animate-spin' : ''}`} />
             </button>
           </h1>
-          <p className="text-sm text-zinc-500 mt-1 ml-[52px]">Managing active trades for {user?.full_name || user?.username} in {isLiveMode ? 'Live' : 'Demo'} mode</p>
+          <p className="text-sm text-zinc-500 mt-1 sm:ml-[52px]">Managing active trades for {user?.full_name || user?.username} in {isLiveMode ? 'Live' : 'Demo'} mode</p>
         </div>
         
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="relative w-full sm:w-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
             <input
               type="text"
               placeholder="Filter by asset..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-white/[0.04] border border-white/[0.06] rounded-xl py-2 pl-9 pr-4 text-sm text-white focus:outline-none focus:border-blue-500/30 w-48 placeholder:text-zinc-600"
+              className="bg-white/[0.04] border border-white/[0.06] rounded-xl py-2 pl-9 pr-4 text-sm text-white focus:outline-none focus:border-blue-500/30 w-full sm:w-48 placeholder:text-zinc-600"
             />
           </div>
         </div>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
         {[
           { label: 'Total Orders', value: orderStats.total, icon: <ClipboardList className="w-4 h-4" />, color: 'text-blue-400', bgColor: 'bg-blue-500/10' },
           { label: 'Executed', value: orderStats.executed, icon: <CheckCircle2 className="w-4 h-4" />, color: 'text-emerald-400', bgColor: 'bg-emerald-500/10' },
@@ -185,8 +185,8 @@ export default function OrderBook() {
               </Link>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+              <table className="w-full min-w-[700px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest">
                     <th className="py-5 px-6 font-bold">Order Details</th>
@@ -271,8 +271,8 @@ export default function OrderBook() {
               <p className="text-sm text-zinc-600 mt-1">Configure GTT triggers in stock control to automate trade execution.</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+              <table className="w-full min-w-[700px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest">
                     <th className="py-5 px-6 font-bold">Rule ID</th>

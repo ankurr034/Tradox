@@ -80,10 +80,10 @@ export default function Rewards() {
       </div>
 
       {/* Profile Card */}
-      <div className="glass-panel p-8 relative overflow-hidden">
+      <div className="glass-panel p-4 sm:p-6 md:p-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-[80px]" style={{ background: `${rankColor}10` }} />
         
-        <div className="relative z-10 flex items-center gap-8">
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
           {/* Level Circle */}
           <div className="relative">
             <svg className="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
@@ -97,23 +97,23 @@ export default function Rewards() {
             </div>
           </div>
 
-          <div className="flex-1">
-            <div className="grid grid-cols-4 gap-4">
+          <div className="flex-1 w-full">
+            <div className="grid grid-cols-2 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center sm:text-left">
               <div>
                 <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-1">Total XP</p>
-                <p className="text-2xl font-black text-amber-400 font-mono-data">{data.total_xp.toLocaleString()}</p>
+                <p className="text-xl sm:text-2xl font-black text-amber-400 font-mono-data">{data.total_xp.toLocaleString()}</p>
               </div>
               <div>
                 <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-1">Next Level</p>
-                <p className="text-2xl font-black text-white font-mono-data">{data.xp_for_next_level - (data.total_xp % 500)}<span className="text-sm text-zinc-600"> XP</span></p>
+                <p className="text-xl sm:text-2xl font-black text-white font-mono-data">{data.xp_for_next_level - (data.total_xp % 500)}<span className="text-sm text-zinc-600"> XP</span></p>
               </div>
               <div>
                 <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-1">🔥 Streak</p>
-                <p className="text-2xl font-black text-orange-400 font-mono-data">{data.current_streak}<span className="text-sm text-zinc-600"> days</span></p>
+                <p className="text-xl sm:text-2xl font-black text-orange-400 font-mono-data">{data.current_streak}<span className="text-sm text-zinc-600"> days</span></p>
               </div>
               <div>
                 <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-1">Best Streak</p>
-                <p className="text-2xl font-black text-white font-mono-data">{data.best_streak}<span className="text-sm text-zinc-600"> days</span></p>
+                <p className="text-xl sm:text-2xl font-black text-white font-mono-data">{data.best_streak}<span className="text-sm text-zinc-600"> days</span></p>
               </div>
             </div>
             <div className="mt-4">
@@ -131,7 +131,7 @@ export default function Rewards() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4">
         <div className="glass-panel p-5 text-center">
           <Award className="w-6 h-6 text-amber-400 mx-auto mb-2" />
           <p className="text-2xl font-black text-white">{data.unlocked_count}<span className="text-zinc-600">/{data.total_achievements}</span></p>

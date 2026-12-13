@@ -53,19 +53,19 @@ export default function StressTest() {
     <ErrorBoundary>
     <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} initial="hidden" animate="show" className="space-y-8">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#120508] via-surface to-surface p-8 md:p-12">
+      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#120508] via-surface to-surface p-4 sm:p-8 md:p-12">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-rose-500/10 rounded-full blur-[150px] pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/20 border border-rose-500/20 flex items-center justify-center">
-              <Shield className="w-7 h-7 text-rose-400" />
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-orange-500/20 border border-rose-500/20 flex items-center justify-center shrink-0">
+              <Shield className="w-6 sm:w-7 h-6 sm:h-7 text-rose-400" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-black text-white">Portfolio Stress Test</h1>
-              <p className="text-zinc-500 text-sm mt-0.5">Black Swan Analyzer — See how your portfolio survives market crashes</p>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">Portfolio Stress Test</h1>
+              <p className="text-zinc-500 text-xs sm:text-sm mt-0.5">Black Swan Analyzer — See how your portfolio survives market crashes</p>
             </div>
           </div>
-          <div className="text-right">
+          <div className="text-left md:text-right">
             <p className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-1">Portfolio Risk Score</p>
             <p className="text-2xl font-black text-white font-mono-data">{testData?.portfolio_risk || 0}/100</p>
           </div>

@@ -81,24 +81,24 @@ export default function PortfolioXray() {
 
       {/* Health Score Hero */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#060b18] via-surface to-surface border border-white/[0.08] p-8">
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#060b18] via-surface to-surface border border-white/[0.08] p-4 sm:p-6 md:p-8">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[150px] pointer-events-none" style={{ background: `${healthColor}10` }} />
         
-        <div className="relative z-10 flex items-center gap-10">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-10">
           {/* Health Ring */}
           <div className="relative shrink-0">
-            <svg className="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+            <svg className="w-32 sm:w-40 h-32 sm:h-40 -rotate-90" viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="8" />
               <circle cx="60" cy="60" r="54" fill="none" stroke={healthColor} strokeWidth="8" strokeLinecap="round"
                 strokeDasharray={`${healthScore * 3.39} 339`} />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-black text-white">{healthScore}</span>
+              <span className="text-3xl sm:text-4xl font-black text-white">{healthScore}</span>
               <span className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: healthColor }}>Health Score</span>
             </div>
           </div>
 
-          <div className="flex-1 grid grid-cols-5 gap-4">
+          <div className="flex-1 w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {[
               { label: 'Portfolio Value', value: `₹${(xrayData?.total_value || 0).toLocaleString()}`, color: 'text-white', icon: <BarChart2 size={14} /> },
               { label: 'Volatility', value: `${riskMetrics?.volatility || 0}%`, color: (riskMetrics?.volatility || 0) > 30 ? 'text-red-400' : 'text-emerald-400', icon: <Activity size={14} /> },
@@ -108,7 +108,7 @@ export default function PortfolioXray() {
             ].map((m, i) => (
               <div key={i} className="bg-white/[0.03] rounded-2xl p-4 border border-white/[0.04]">
                 <div className="flex items-center gap-2 text-zinc-600 mb-2">{m.icon}<span className="text-[9px] font-black uppercase tracking-widest">{m.label}</span></div>
-                <p className={`text-xl font-black font-mono-data ${m.color}`}>{m.value}</p>
+                <p className={`text-lg sm:text-xl font-black font-mono-data ${m.color}`}>{m.value}</p>
               </div>
             ))}
           </div>
@@ -116,7 +116,7 @@ export default function PortfolioXray() {
       </motion.div>
 
       {/* Tabs */}
-      <div className="flex gap-1 border-b border-white/[0.04] pb-px">
+      <div className="flex gap-1 border-b border-white/[0.04] pb-px overflow-x-auto min-w-0 max-w-full hide-scrollbar">
         {tabs.map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-widest rounded-t-xl transition-all relative

@@ -39,10 +39,10 @@ export default function LiveTickerStrip() {
 
   return (
     <div className="w-full bg-[#0a0a0a] border-b border-white/[0.04] overflow-hidden relative flex items-center">
-      <div className="px-4 py-1.5 border-r border-white/[0.04] flex items-center gap-2 shrink-0 bg-white/[0.01]">
+      <div className="px-2 xs:px-3 sm:px-4 py-1 sm:py-1.5 border-r border-white/[0.04] flex items-center gap-1.5 sm:gap-2 shrink-0 bg-white/[0.01]">
          <div className={`w-1.5 h-1.5 rounded-full ${session.status === 'OPEN' ? 'bg-emerald-500 animate-pulse' : session.status === 'PREMARKET' ? 'bg-amber-500' : 'bg-red-500'}`} />
-         <span className={`text-[10px] font-black tracking-widest uppercase ${session.status === 'OPEN' ? 'text-emerald-400' : session.status === 'PREMARKET' ? 'text-amber-400' : 'text-zinc-500'}`}>
-            MARKET {session.status}
+         <span className={`text-[9px] xs:text-[10px] font-black tracking-widest uppercase ${session.status === 'OPEN' ? 'text-emerald-400' : session.status === 'PREMARKET' ? 'text-amber-400' : 'text-zinc-500'}`}>
+            <span className="hidden xs:inline">MARKET </span>{session.status}
          </span>
          <span className="text-[9px] text-zinc-600 font-bold ml-1 hidden md:inline-block">({session.nextTransition})</span>
       </div>

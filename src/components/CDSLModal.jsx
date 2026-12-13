@@ -149,21 +149,21 @@ export default function CDSLModal({ isOpen, onClose, onAuthorized, stockSymbol, 
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.92, opacity: 0, y: 30 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="relative w-full max-w-lg bg-[#0a0e1a] border border-white/[0.08] rounded-3xl overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.8)]"
+        className="relative w-full max-w-lg bg-[#0a0e1a] border border-white/[0.08] rounded-3xl overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.8)] max-h-[90vh] flex flex-col"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#0d1225] to-[#101830] p-6 border-b border-white/[0.06]">
+        <div className="bg-gradient-to-r from-[#0d1225] to-[#101830] p-4 sm:p-6 border-b border-white/[0.06] shrink-0">
           <div className="flex justify-between items-start">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
-                <ShieldCheck className="w-6 h-6 text-blue-400" />
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center border border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.15)] shrink-0">
+                <ShieldCheck className="w-5 sm:w-6 h-5 sm:h-6 text-blue-400" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-white leading-none flex items-center gap-2">
+                <h3 className="text-base sm:text-lg font-black text-white leading-none flex items-center gap-2">
                   CDSL E-DIS
                   <span className="text-[8px] px-1.5 py-0.5 bg-blue-500/20 text-blue-400 rounded-full font-bold uppercase tracking-widest border border-blue-500/20">Secure</span>
                 </h3>
-                <p className="text-[10px] text-zinc-500 uppercase tracking-[0.2em] mt-1 font-bold">
+                <p className="text-[9px] sm:text-[10px] text-zinc-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-1 font-bold">
                   Electronic Delivery Instruction Slip
                 </p>
               </div>
@@ -174,7 +174,7 @@ export default function CDSLModal({ isOpen, onClose, onAuthorized, stockSymbol, 
           </div>
 
           {/* Stock Info Bar */}
-          <div className="mt-5 flex items-center gap-4 p-3 bg-white/[0.03] rounded-xl border border-white/[0.06]">
+          <div className="mt-4 sm:mt-5 flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 bg-white/[0.03] rounded-xl border border-white/[0.06]">
             <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center shrink-0">
               <span className="font-black text-primary text-lg">{cleanSymbol.charAt(0)}</span>
             </div>
@@ -190,7 +190,7 @@ export default function CDSLModal({ isOpen, onClose, onAuthorized, stockSymbol, 
         </div>
 
         {/* Step Progress */}
-        <div className="px-6 pt-5 pb-2">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-2 shrink-0">
           <div className="flex items-center gap-2">
             {['Verify Identity', 'OTP Verification', 'DIS Generated'].map((label, idx) => (
               <div key={idx} className="flex-1 flex items-center gap-2">
@@ -210,7 +210,7 @@ export default function CDSLModal({ isOpen, onClose, onAuthorized, stockSymbol, 
           </div>
         </div>
 
-        <div className="p-6 relative">
+        <div className="p-4 sm:p-6 relative overflow-y-auto custom-scrollbar">
           {/* Hashing Overlay */}
           <AnimatePresence>
             {hashingEffect && (

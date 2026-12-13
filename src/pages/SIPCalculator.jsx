@@ -152,18 +152,18 @@ export default function SIPCalculator() {
         <div className="lg:col-span-2 space-y-6">
           {mode === 'sip' && sipData && (
             <>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="glass-panel p-5 text-center">
+              <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4">
+                <div className="glass-panel p-4 sm:p-5 text-center">
                   <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">Total Invested</p>
-                  <p className="text-2xl font-black text-white font-mono-data">{formatCurrency(sipData.sip.total_invested)}</p>
+                  <p className="text-xl sm:text-2xl font-black text-white font-mono-data">{formatCurrency(sipData.sip.total_invested)}</p>
                 </div>
-                <div className="glass-panel p-5 text-center border-primary/20">
+                <div className="glass-panel p-4 sm:p-5 text-center border-primary/20">
                   <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">Future Value</p>
-                  <p className="text-2xl font-black text-primary font-mono-data">{formatCurrency(sipData.sip.future_value)}</p>
+                  <p className="text-xl sm:text-2xl font-black text-primary font-mono-data">{formatCurrency(sipData.sip.future_value)}</p>
                 </div>
-                <div className="glass-panel p-5 text-center">
+                <div className="glass-panel p-4 sm:p-5 text-center">
                   <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">Wealth Gained</p>
-                  <p className="text-2xl font-black text-emerald-400 font-mono-data">{formatCurrency(sipData.sip.wealth_gained)}</p>
+                  <p className="text-xl sm:text-2xl font-black text-emerald-400 font-mono-data">{formatCurrency(sipData.sip.wealth_gained)}</p>
                 </div>
               </div>
 
@@ -196,15 +196,15 @@ export default function SIPCalculator() {
               {/* SIP vs Lumpsum */}
               <div className="glass-panel p-6">
                 <h3 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-4">SIP vs Lumpsum Comparison</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-4">
                   <div className="bg-primary/5 border border-primary/10 rounded-2xl p-5 text-center">
                     <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">SIP Returns</p>
-                    <p className="text-2xl font-black text-primary font-mono-data">{formatCurrency(sipData.sip.future_value)}</p>
+                    <p className="text-xl sm:text-2xl font-black text-primary font-mono-data">{formatCurrency(sipData.sip.future_value)}</p>
                     <p className="text-xs text-emerald-400 mt-1">Wealth Gained: {formatCurrency(sipData.sip.wealth_gained)}</p>
                   </div>
                   <div className="bg-blue-500/5 border border-blue-500/10 rounded-2xl p-5 text-center">
                     <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">Lumpsum Returns</p>
-                    <p className="text-2xl font-black text-blue-400 font-mono-data">{formatCurrency(sipData.lumpsum.future_value)}</p>
+                    <p className="text-xl sm:text-2xl font-black text-blue-400 font-mono-data">{formatCurrency(sipData.lumpsum.future_value)}</p>
                     <p className="text-xs text-blue-400 mt-1">Wealth Gained: {formatCurrency(sipData.lumpsum.wealth_gained)}</p>
                   </div>
                 </div>
@@ -214,13 +214,13 @@ export default function SIPCalculator() {
 
           {mode === 'goal' && goalData && (
             <>
-              <div className="glass-panel p-8 text-center border-primary/20 bg-primary/[0.02]">
+              <div className="glass-panel p-5 sm:p-8 text-center border-primary/20 bg-primary/[0.02]">
                 <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">Start a SIP of</p>
-                <p className="text-5xl font-black text-primary font-mono-data mb-2">₹{goalData.required_monthly_sip?.toLocaleString('en-IN')}<span className="text-lg text-zinc-600">/month</span></p>
-                <p className="text-sm text-zinc-500">to reach <span className="text-white font-bold">{formatCurrency(goalData.goal_amount)}</span> in {goalData.duration_years} years at {goalData.return_rate}% p.a.</p>
+                <p className="text-3xl sm:text-5xl font-black text-primary font-mono-data mb-2">₹{goalData.required_monthly_sip?.toLocaleString('en-IN')}<span className="text-sm sm:text-lg text-zinc-600">/month</span></p>
+                <p className="text-xs sm:text-sm text-zinc-500">to reach <span className="text-white font-bold">{formatCurrency(goalData.goal_amount)}</span> in {goalData.duration_years} years at {goalData.return_rate}% p.a.</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 xs:grid-cols-2 gap-4">
                 <div className="glass-panel p-5 text-center">
                   <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-2">You'll Invest</p>
                   <p className="text-xl font-black text-white font-mono-data">{formatCurrency(goalData.total_invested)}</p>

@@ -15,9 +15,27 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { login, loginWithWallet } = useUser();
+  const [isDemoSubmitting, setIsDemoSubmitting] = useState(false);
+  const { login, loginWithWallet, loginDemo } = useUser();
   const navigate = useNavigate();
   const toast = useToast();
+
+  const handleDemoLogin = async () => {
+    setIsDemoSubmitting(true);
+    try {
+      const res = await loginDemo();
+      if (res.success) {
+        toast.success('Welcome to Tradox! Signed in as Demo Trader.');
+        navigate('/');
+      } else {
+        toast.error(res.error || 'Demo login failed');
+      }
+    } catch {
+      toast.error('Demo login failed');
+    } finally {
+      setIsDemoSubmitting(false);
+    }
+  };
 
   // Restore remembered username
   useEffect(() => {
@@ -119,7 +137,7 @@ const Login = () => {
   ];
 
   return (
-    <div className="flex items-center justify-center min-h-[80vh] py-4 sm:py-8 px-3 sm:px-4">
+    <div className="flex items-center justify-center min-h-[80vh] py-3 xs:py-4 sm:py-8 px-2 xs:px-3 sm:px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -127,7 +145,7 @@ const Login = () => {
         className="w-full max-w-[420px] relative"
       >
         {/* Main Card */}
-        <div className="glass-card p-5 sm:p-8 md:p-10 relative overflow-hidden">
+        <div className="glass-card p-4 xs:p-5 sm:p-8 md:p-10 relative overflow-hidden">
           {/* Decorative corner glows */}
           <div className="absolute -top-16 -right-16 w-40 h-40 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
           <div className="absolute -bottom-16 -left-16 w-40 h-40 bg-secondary/10 blur-[60px] rounded-full pointer-events-none" />
@@ -152,11 +170,24 @@ const Login = () => {
           </div>
 
           {/* Google Sign In — Primary CTA */}
-          <div className="relative z-10 mb-5 sm:mb-6">
+          <div className="relative z-10 mb-3 sm:mb-4">
             <GoogleSignInButton
               label="Continue with Google"
               onSuccess={() => navigate('/')}
             />
+          </div>
+
+          {/* Quick Demo Sign-In */}
+          <div className="relative z-10 mb-5 sm:mb-6">
+            <button
+              type="button"
+              disabled={isSubmitting || isDemoSubmitting}
+              onClick={handleDemoLogin}
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 hover:from-emerald-500/20 hover:to-teal-500/20 text-emerald-400 font-bold py-3 rounded-xl transition-all border border-emerald-500/20 text-sm shadow-sm hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+            >
+              <Zap size={16} className="text-emerald-400" />
+              <span>{isDemoSubmitting ? 'Entering Demo Workspace...' : 'Quick Demo Trader Sign-In (Instant)'}</span>
+            </button>
           </div>
 
           {/* Divider */}

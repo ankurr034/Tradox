@@ -50,6 +50,60 @@ const issueRefreshToken = (user, familyId) => jwt.sign(
 );
 
 // ═══════════════════════════════════════════════════════════
+//  One-Click Demo Login — for local testing & guest access
+// ═══════════════════════════════════════════════════════════
+router.post('/demo', async (req, res) => {
+  try {
+    let user = await User.findOne({ username: 'demouser' });
+    if (!user) {
+      user = await User.create({
+        username: 'demouser',
+        email: 'demo@tradox.ai',
+        full_name: 'Demo Trader',
+        avatar: '',
+        kyc_status: 'VERIFIED',
+        isPremium: true,
+        account_mode: 'demo',
+        walletAddress: 'demo_user_wallet_001'
+      });
+    }
+
+    const familyId = crypto.randomUUID();
+    const accessToken = issueAccessToken(user);
+    const refreshToken = issueRefreshToken(user, familyId);
+
+    await UserSession.create({
+      userId: user._id,
+      familyId,
+      tokenHash: hashToken(refreshToken),
+      ipAddress: req.ip || '127.0.0.1',
+      userAgent: req.headers['user-agent'] || 'Demo Client',
+      deviceType: 'desktop',
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+    });
+
+    writeAuditLog(user._id, 'LOGIN_SUCCESS', 'SUCCESS', { provider: 'demo' }, req);
+
+    return res.json({
+      success: true,
+      user_id: user._id,
+      token: accessToken,
+      refreshToken,
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        full_name: user.full_name,
+        isPremium: true
+      }
+    });
+  } catch (err) {
+    console.error('Error in /demo:', err);
+    res.status(500).json({ detail: 'Failed to create demo session' });
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
 //  Web2 Registration — real bcrypt-hashed credentials
 // ═══════════════════════════════════════════════════════════
 router.post('/register', async (req, res) => {

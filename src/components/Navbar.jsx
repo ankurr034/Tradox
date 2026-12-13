@@ -206,7 +206,7 @@ export default function Navbar() {
             
             {/* Logo */}
             <Link to="/" className="flex items-center group shrink-0 no-underline">
-              <svg viewBox="0 0 500 110" className="h-9 sm:h-10 w-auto" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 500 110" className="h-7 xs:h-8 sm:h-10 w-auto max-w-[130px] xs:max-w-[165px] sm:max-w-none transition-all" xmlns="http://www.w3.org/2000/svg">
                 <rect x="12" y="22" width="54" height="11" rx="2" fill="#E53E3E"/>
                 <rect x="31" y="22" width="11" height="40" rx="2" fill="#E53E3E"/>
                 <rect x="74" y="20" width="11" height="56" rx="2" fill="#E53E3E" transform="rotate(45 79 48)"/>
@@ -292,7 +292,7 @@ export default function Navbar() {
                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      className="absolute right-0 mt-3 w-[calc(100vw-2rem)] sm:w-80 bg-[#0a0a0f] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden z-50 py-2"
+                      className="fixed inset-x-3 sm:absolute sm:inset-x-auto sm:right-0 mt-3 sm:w-80 max-w-[360px] mx-auto sm:mx-0 bg-[#0a0a0f] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden z-50 py-2"
                     >
                       <div className="px-5 py-4 border-b border-white/[0.04] flex items-center justify-between">
                          <h3 className="text-xs font-black text-white uppercase tracking-[0.2em]">Notifications</h3>
@@ -357,7 +357,7 @@ export default function Navbar() {
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        className="absolute right-0 mt-3 w-[calc(100vw-2rem)] sm:w-64 bg-[#0a0a0f] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden py-2 z-50"
+                        className="absolute right-0 mt-3 w-[calc(100vw-1.5rem)] xs:w-[calc(100vw-2rem)] sm:w-64 max-w-[300px] bg-[#0a0a0f] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden py-2 z-50"
                       >
                         <div className="px-4 py-3 border-b border-white/[0.04] mb-1">
                           <p className="text-xs text-zinc-500 mb-1 tracking-wider uppercase font-bold">Wallet Balance</p>
@@ -466,7 +466,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-[680px] bg-[#0a0a0f]/98 backdrop-blur-2xl border border-white/[0.08] rounded-2xl shadow-2xl p-6 overflow-hidden grid grid-cols-3 gap-6 text-left"
+                    className="absolute right-0 mt-2 w-[min(680px,calc(100vw-2rem))] max-h-[80vh] overflow-y-auto bg-[#0a0a0f]/98 backdrop-blur-2xl border border-white/[0.08] rounded-2xl shadow-2xl p-4 sm:p-6 grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 text-left custom-scrollbar"
                   >
                     {/* Column 1: AI & Intel */}
                     <div className="space-y-4">
@@ -607,7 +607,7 @@ export default function Navbar() {
               )}
               
               {/* Nav links in a scrollable grid on tablets, list on phones */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 sm:gap-1.5">
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-1 sm:gap-1.5">
                 {navLinks.map(link => (
                   <Link
                     key={link.path}

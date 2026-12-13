@@ -124,8 +124,8 @@ export default function FnO() {
 
       {/* Options Chain Table */}
       <div className="glass-panel overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-center border-collapse text-sm">
+        <div className="overflow-x-auto min-w-0 max-w-full">
+          <table className="w-full min-w-[550px] text-center border-collapse text-sm">
             <thead>
               <tr className="bg-white/[0.03] border-b border-white/[0.06] font-bold text-[10px] uppercase tracking-widest text-zinc-500">
                 <th colSpan="3" className="py-3 border-r border-white/[0.06] text-emerald-500">CALLS (CE)</th>
@@ -212,10 +212,10 @@ export default function FnO() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 60, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-4xl z-50 px-4"
+            className="fixed bottom-0 sm:bottom-6 left-1/2 -translate-x-1/2 w-full max-w-4xl z-50 px-2 sm:px-4"
           >
-            <div className="glass-panel border border-white/[0.1] shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden">
-              <div className="flex justify-between items-center p-4 border-b border-white/[0.06] bg-gradient-to-r from-primary/5 to-transparent">
+            <div className="glass-panel border border-white/[0.1] shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden max-h-[90vh] flex flex-col">
+              <div className="flex justify-between items-center p-4 border-b border-white/[0.06] bg-gradient-to-r from-primary/5 to-transparent shrink-0">
                 <p className="font-bold text-white flex items-center gap-2 text-sm">
                   <ShoppingBag className="w-4 h-4 text-primary" /> Strategy Builder — Long {selectedContract.type}
                 </p>
@@ -224,7 +224,7 @@ export default function FnO() {
                 </button>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-6 p-6">
+              <div className="flex flex-col md:flex-row gap-4 sm:gap-6 p-4 sm:p-6 overflow-y-auto custom-scrollbar">
                 <div className="w-full md:w-1/3 space-y-4">
                   <div className="bg-white/[0.03] border border-white/[0.04] rounded-xl p-4">
                     <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mb-1">Contract</p>

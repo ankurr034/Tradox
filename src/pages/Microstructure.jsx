@@ -68,28 +68,28 @@ export default function Microstructure() {
   return (
     <motion.div variants={fadeUp} initial="hidden" animate="show" className="space-y-8">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#040d08] via-surface to-surface p-8 md:p-12">
+      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.06] bg-gradient-to-br from-[#040d08] via-surface to-surface p-4 sm:p-8 md:p-12">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[150px] pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/20 flex items-center justify-center">
-              <Layers className="w-7 h-7 text-emerald-400" />
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/20 flex items-center justify-center shrink-0">
+              <Layers className="w-6 sm:w-7 h-6 sm:h-7 text-emerald-400" />
             </div>
             <div>
-              <h1 className="text-3xl md:text-4xl font-black text-white">Market Microstructure</h1>
-              <p className="text-zinc-500 text-sm mt-0.5">Bloomberg-grade order flow analytics on your dashboard</p>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white">Market Microstructure</h1>
+              <p className="text-zinc-500 text-xs sm:text-sm mt-0.5">Bloomberg-grade order flow analytics on your dashboard</p>
               <div className="mt-2">
                 <SimulatedBadge title="The order book, trade tape and signals on this page are generated for demonstration and are not a live exchange feed." />
               </div>
             </div>
           </div>
-          <form onSubmit={handleSearch} className="flex gap-2">
-            <div className="relative">
+          <form onSubmit={handleSearch} className="flex gap-2 w-full sm:w-auto">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
               <input value={searchInput} onChange={e => setSearchInput(e.target.value.toUpperCase())} placeholder="Symbol..."
-                className="bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 pl-10 py-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500/40 w-48" />
+                className="bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 pl-10 py-3 text-sm font-bold text-white focus:outline-none focus:border-emerald-500/40 w-full sm:w-48" />
             </div>
-            <button type="submit" className="px-6 py-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-xs uppercase tracking-widest rounded-xl hover:bg-emerald-500/25 transition-all">
+            <button type="submit" className="px-6 py-3 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-black text-xs uppercase tracking-widest rounded-xl hover:bg-emerald-500/25 transition-all shrink-0">
               Scan
             </button>
           </form>
@@ -99,7 +99,7 @@ export default function Microstructure() {
       {data && (
         <>
           {/* Signal Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {[
               { label: 'Order Imbalance', value: data.signals?.order_imbalance, color: data.signals?.order_imbalance?.includes('BUY') ? 'emerald' : data.signals?.order_imbalance?.includes('SELL') ? 'red' : 'zinc' },
               { label: 'Spread Quality', value: data.spread?.quality, color: data.spread?.quality === 'TIGHT' ? 'emerald' : data.spread?.quality === 'WIDE' ? 'red' : 'amber' },

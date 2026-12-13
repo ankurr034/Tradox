@@ -46,17 +46,17 @@ export default function TradeJournal() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8"
         style={{ background: 'linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.08))' }}
       >
         <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-[120px]" />
-        <div className="relative flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center shadow-xl shadow-blue-500/20">
-            <BookOpen className="w-7 h-7 text-white" />
+        <div className="relative flex items-center gap-3 sm:gap-4">
+          <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center shadow-xl shadow-blue-500/20 shrink-0">
+            <BookOpen className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-black text-white">Trade Journal</h1>
-            <p className="text-zinc-400 text-sm">AI-powered diary of your trading journey • Auto-generated analytics</p>
+            <h1 className="text-2xl sm:text-3xl font-black text-white">Trade Journal</h1>
+            <p className="text-zinc-400 text-xs sm:text-sm">AI-powered diary of your trading journey • Auto-generated analytics</p>
           </div>
         </div>
       </motion.div>
@@ -79,7 +79,7 @@ export default function TradeJournal() {
       ) : (
         <>
           {/* Analytics Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {[
               { label: 'Total Trades', value: analytics.total_trades, icon: <BarChart3 size={16} />, color: 'text-blue-400', bg: 'bg-blue-500/10' },
               { label: 'Win Rate', value: `${analytics.win_rate}%`, icon: <Trophy size={16} />, color: analytics.win_rate > 50 ? 'text-emerald-400' : 'text-red-400', bg: analytics.win_rate > 50 ? 'bg-emerald-500/10' : 'bg-red-500/10' },
@@ -276,8 +276,8 @@ export default function TradeJournal() {
               animate={{ opacity: 1 }}
               className="glass-panel overflow-hidden"
             >
-              <div className="overflow-x-auto">
-                <table className="w-full">
+              <div className="overflow-x-auto min-w-0 max-w-full">
+                <table className="w-full min-w-[550px]">
                   <thead>
                     <tr className="border-b border-white/[0.06]">
                       {['Date', 'Symbol', 'Type', 'Qty', 'Price', 'Amount', 'Product'].map(h => (

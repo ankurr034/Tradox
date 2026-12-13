@@ -507,18 +507,30 @@ app.get('/metrics', async (req, res) => {
 //  DATABASE CONNECTION with Retry
 // ═══════════════════════════════════════════════════════════
 const connectDB = async (retries = 5) => {
+  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/nexusai';
+  // Log masked URI for debugging (show host only, hide credentials)
+  try {
+    const parsed = new URL(uri);
+    log.info(`Connecting to MongoDB: ${parsed.protocol}//${parsed.host}${parsed.pathname}`);
+  } catch {
+    log.info('Connecting to MongoDB (could not parse URI for logging)');
+  }
+
   for (let i = 0; i < retries; i++) {
     try {
-      await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/nexusai', {
-        serverSelectionTimeoutMS: 15000,
+      await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 30000,
+        socketTimeoutMS: 45000,
         heartbeatFrequencyMS: 10000,
-        family: 4 // Force IPv4 to prevent DNS resolution issues on Render
+        family: 4, // Force IPv4 to prevent DNS resolution issues on Render
+        retryWrites: true,
+        w: 'majority'
       });
-      log.info('Connected to MongoDB');
+      log.info('Connected to MongoDB successfully');
       return true;
     } catch (err) {
       log.error(`MongoDB connection attempt ${i + 1}/${retries} failed`, { error: err.message });
-      if (i < retries - 1) await new Promise(r => setTimeout(r, 3000));
+      if (i < retries - 1) await new Promise(r => setTimeout(r, 5000));
     }
   }
   log.error('Failed to connect to MongoDB after all retries');
@@ -593,6 +605,19 @@ io.on('connection', (socket) => {
   }
   reconnects.lastTime = now;
   wsMetrics.reconnections.set(clientIp, reconnects);
+
+  // Send baseline prices and session status upon initial connection
+  try {
+    const initialQuotes = MarketDataService.getLivePricesForBroadcast(activeTickers);
+    if (initialQuotes && initialQuotes.length > 0) {
+      socket.emit('price_update', initialQuotes);
+    }
+    socket.emit('market_update', {
+      timestamp: Date.now(),
+      status: MarketDataService.isMarketOpen() ? 'Live' : 'Closed',
+      isMarketOpen: MarketDataService.isMarketOpen()
+    });
+  } catch (_e) {}
 
   // Duplicate subscription prevention
   const socketSubs = new Set();
@@ -762,28 +787,47 @@ if (!process.env.REDIS_URL || !isRedisReady) {
   }, 15000);
 
   // Broadcast stock updates — batched (fallback mode only)
+  let lastMarketStatus = null;
   setInterval(() => {
-    // Generate simulated micro-fluctuations (+/- 0.03% max) to make UI tick realistically every second
-    activeTickers.forEach(symbol => {
-      const cached = MarketDataService.priceCache.get(symbol);
-      if (cached) {
-        const pct = (Math.random() - 0.5) * 0.0006;
-        const delta = cached.price * pct;
-        cached.price = parseFloat((cached.price + delta).toFixed(2));
-        cached.change = parseFloat((cached.change + delta).toFixed(2));
-        const openPrice = cached.price - cached.change;
-        if (openPrice > 0) {
-          cached.changePercent = parseFloat(((cached.change / openPrice) * 100).toFixed(2));
-        }
-        MarketDataService.priceCache.set(symbol, cached);
-      }
-    });
+    const isMarketOpen = MarketDataService.isMarketOpen();
 
-    const updates = MarketDataService.getLivePricesForBroadcast(activeTickers);
-    if (updates && updates.length > 0) {
-      io.emit('price_update', updates);
-      socketBroadcastsCounter.inc({ channel: 'price_update' });
-      io.emit('market_update', { timestamp: Date.now(), status: 'Live' });
+    if (isMarketOpen) {
+      // Market is OPEN: simulate micro-fluctuations (+/- 0.03% max) to make UI tick realistically
+      activeTickers.forEach(symbol => {
+        const cached = MarketDataService.priceCache.get(symbol);
+        if (cached) {
+          const pct = (Math.random() - 0.5) * 0.0006;
+          const delta = cached.price * pct;
+          cached.price = parseFloat((cached.price + delta).toFixed(2));
+          cached.change = parseFloat((cached.change + delta).toFixed(2));
+          const openPrice = cached.price - cached.change;
+          if (openPrice > 0) {
+            cached.changePercent = parseFloat(((cached.change / openPrice) * 100).toFixed(2));
+          }
+          MarketDataService.priceCache.set(symbol, cached);
+        }
+      });
+
+      const updates = MarketDataService.getLivePricesForBroadcast(activeTickers);
+      if (updates && updates.length > 0) {
+        io.emit('price_update', updates);
+        socketBroadcastsCounter.inc({ channel: 'price_update' });
+      }
+      io.emit('market_update', { timestamp: Date.now(), status: 'Live', isMarketOpen: true });
+      socketBroadcastsCounter.inc({ channel: 'market_update' });
+      lastMarketStatus = 'Live';
+    } else {
+      // Market is CLOSED: Prices MUST NOT fluctuate. Show static closed price.
+      if (lastMarketStatus !== 'Closed') {
+        // Emit static closed prices and closed status once upon transition
+        const closedPrices = MarketDataService.getLivePricesForBroadcast(activeTickers);
+        if (closedPrices && closedPrices.length > 0) {
+          io.emit('price_update', closedPrices);
+          socketBroadcastsCounter.inc({ channel: 'price_update' });
+        }
+        lastMarketStatus = 'Closed';
+      }
+      io.emit('market_update', { timestamp: Date.now(), status: 'Closed', isMarketOpen: false });
       socketBroadcastsCounter.inc({ channel: 'market_update' });
     }
   }, 1000);
@@ -792,6 +836,9 @@ if (!process.env.REDIS_URL || !isRedisReady) {
 // Microstructure Updates using LIVE prices
 let microTick = 0;
 setInterval(() => {
+  // If market is closed, do not simulate active order book trades
+  if (!MarketDataService.isMarketOpen()) return;
+
   const current_price = MarketDataService.getCurrentPrice('RELIANCE');
   microTick++;
   const isBuy = microTick % 3 !== 0;

@@ -161,10 +161,10 @@ export default function Wallet() {
       </div>
 
       {/* Web3 Wallet Card */}
-      <div className="glass-panel p-8">
+      <div className="glass-panel p-4 sm:p-6 md:p-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center border ${account ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-orange-500/10 border-orange-500/20 text-orange-400'}`}>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center border shrink-0 ${account ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-orange-500/10 border-orange-500/20 text-orange-400'}`}>
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -189,7 +189,7 @@ export default function Wallet() {
       </div>
 
       {/* Balance + Actions Card */}
-      <div className="glass-panel p-8">
+      <div className="glass-panel p-4 sm:p-6 md:p-8">
         <div className="flex items-center justify-between mb-8 border-b border-white/[0.04] pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 border border-white/[0.06] flex items-center justify-center">
@@ -202,14 +202,14 @@ export default function Wallet() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
           {/* Balance Display */}
           <div className="space-y-4">
             <div>
               <p className="text-zinc-600 font-bold text-[10px] uppercase tracking-widest mb-2 flex items-center gap-2">
                 Available Cash <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
               </p>
-              <h2 className="text-5xl font-extrabold text-white font-mono-data mb-1">
+              <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-mono-data mb-1 truncate">
                 ₹{balance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </h2>
             </div>
@@ -227,7 +227,7 @@ export default function Wallet() {
           </div>
 
           {/* Actions Panel */}
-          <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 relative overflow-hidden">
+          <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-4 sm:p-6 relative overflow-hidden">
             <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 blur-[50px] rounded-full pointer-events-none" />
 
             <div className="relative z-10 w-full mb-4">
@@ -244,7 +244,7 @@ export default function Wallet() {
               </div>
             </div>
 
-            <div className="flex gap-3 relative z-10">
+            <div className="flex flex-col xs:flex-row gap-3 relative z-10">
               <button
                 onClick={() => handleAction('ADD')}
                 disabled={loading}
@@ -276,9 +276,9 @@ export default function Wallet() {
           {transactions.length > 0 ? transactions.map((txn, i) => {
             const isDebit = txn.type.includes('BUY') || txn.type === 'WITHDRAW';
             return (
-              <div key={i} className="flex items-center justify-between p-6 hover:bg-white/[0.02] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className={`p-2.5 rounded-xl border ${isDebit ? 'border-red-500/15 bg-red-500/10 text-red-400' : 'border-emerald-500/15 bg-emerald-500/10 text-emerald-400'}`}>
+              <div key={i} className="flex flex-wrap sm:flex-nowrap items-center justify-between p-4 sm:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className={`p-2.5 rounded-xl border shrink-0 ${isDebit ? 'border-red-500/15 bg-red-500/10 text-red-400' : 'border-emerald-500/15 bg-emerald-500/10 text-emerald-400'}`}>
                     {isDebit ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownLeft className="w-4 h-4" />}
                   </div>
                   <div>
@@ -287,7 +287,7 @@ export default function Wallet() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className={`text-lg font-extrabold font-mono-data ${isDebit ? 'text-rose-400' : 'text-emerald-400'}`}>
+                  <p className={`text-base sm:text-lg font-extrabold font-mono-data ${isDebit ? 'text-rose-400' : 'text-emerald-400'}`}>
                     {isDebit ? '-' : '+'}₹{txn.amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                   </p>
                   <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">{txn.status}</p>

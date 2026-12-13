@@ -171,48 +171,48 @@ export default function Portfolio() {
       ) : (
         <>
           {/* Summary Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div className="glass-panel p-6 relative overflow-hidden group">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div className="glass-panel p-4 sm:p-6 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-[40px] group-hover:bg-primary/10 transition-all" />
-              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-2">Portfolio Value</p>
-              <p className="text-3xl font-extrabold text-white font-mono-data">₹{totalCurrent.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
+              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-1.5 sm:mb-2">Portfolio Value</p>
+              <p className="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white font-mono-data truncate">₹{totalCurrent.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
             </div>
 
-            <div className="glass-panel p-6 relative overflow-hidden group">
+            <div className="glass-panel p-4 sm:p-6 relative overflow-hidden group">
               <div className={`absolute top-0 right-0 w-24 h-24 ${isProfit ? 'bg-emerald-500/5' : 'bg-red-500/5'} rounded-full blur-[40px] group-hover:blur-[20px] transition-all`} />
-              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-2">Total P&L</p>
-              <div className="flex items-end gap-2">
-                <p className={`text-3xl font-extrabold font-mono-data ${isProfit ? 'text-emerald-400' : 'text-danger'}`}>
+              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-1.5 sm:mb-2">Total P&L</p>
+              <div className="flex items-end gap-2 flex-wrap">
+                <p className={`text-xl xs:text-2xl sm:text-3xl font-extrabold font-mono-data truncate ${isProfit ? 'text-emerald-400' : 'text-danger'}`}>
                   {isProfit ? '+' : ''}₹{(totalReturns || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                 </p>
-                <span className={`text-sm font-bold mb-1 flex items-center gap-1 ${isProfit ? 'text-emerald-400/60' : 'text-red-400/60'}`}>
+                <span className={`text-xs sm:text-sm font-bold mb-1 flex items-center gap-1 shrink-0 ${isProfit ? 'text-emerald-400/60' : 'text-red-400/60'}`}>
                   {isProfit ? <ArrowUpRight className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
                   {returnPercent}%
                 </span>
               </div>
             </div>
 
-            <div className="glass-panel p-6 relative overflow-hidden group">
-              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-2">Total Invested</p>
-              <p className="text-3xl font-bold text-zinc-400 font-mono-data">₹{totalInvested.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
+            <div className="glass-panel p-4 sm:p-6 relative overflow-hidden group">
+              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-1.5 sm:mb-2">Total Invested</p>
+              <p className="text-xl xs:text-2xl sm:text-3xl font-bold text-zinc-400 font-mono-data truncate">₹{totalInvested.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
             </div>
 
-            <div className="glass-panel p-6 relative overflow-hidden group">
+            <div className="glass-panel p-4 sm:p-6 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-20 h-20 bg-blue-500/5 rounded-full blur-[30px]" />
-              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-2">CDSL Auth Status</p>
-              <div className="flex items-end gap-2">
-                <p className="text-2xl font-extrabold text-blue-400 font-mono-data">
+              <p className="text-zinc-500 font-bold text-[10px] uppercase tracking-widest mb-1.5 sm:mb-2">CDSL Auth Status</p>
+              <div className="flex items-end gap-2 flex-wrap">
+                <p className="text-xl xs:text-2xl font-extrabold text-blue-400 font-mono-data">
                   {holdings.filter(h => h.is_authorized).length}/{holdings.length}
                 </p>
-                <span className="text-xs text-zinc-600 mb-1 font-bold">Authorized</span>
+                <span className="text-[10px] sm:text-xs text-zinc-600 mb-0.5 sm:mb-1 font-bold">Authorized</span>
               </div>
             </div>
           </div>
 
           {/* Holdings Table */}
           <div className="glass-panel overflow-hidden border-white/[0.04]">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+              <table className="w-full text-left border-collapse min-w-[620px] sm:min-w-full">
                 <thead>
                   <tr className="border-b border-white/[0.06] text-zinc-500 text-[10px] uppercase tracking-widest">
                     <th className="py-5 px-6 font-bold">Asset</th>
@@ -307,18 +307,18 @@ export default function Portfolio() {
             <div className="lg:col-span-2 glass-panel p-5 sm:p-8 lg:p-10 relative overflow-hidden border-white/[0.08] shadow-[0_30px_60px_rgba(0,0,0,0.4)]">
               <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
               
-              <div className="flex items-center justify-between mb-10">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-10">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-lg shadow-primary/10">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-lg shadow-primary/10 shrink-0">
                      <ShieldCheck className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-black text-white leading-tight">Nexus AI Sanitizer</h2>
+                    <h2 className="text-xl sm:text-2xl font-black text-white leading-tight">Nexus AI Sanitizer</h2>
                     <p className="text-[10px] text-zinc-600 font-bold uppercase tracking-[0.2em] mt-1">Portfolio Wellness & Risk Matrix</p>
                   </div>
                 </div>
-                <div className="text-right">
-                   <span className={`text-5xl font-black font-mono-data ${analysis.score > 80 ? 'text-emerald-400' : analysis.score > 50 ? 'text-amber-400' : 'text-red-400'}`}>
+                <div className="text-left sm:text-right">
+                   <span className={`text-4xl sm:text-5xl font-black font-mono-data ${analysis.score > 80 ? 'text-emerald-400' : analysis.score > 50 ? 'text-amber-400' : 'text-red-400'}`}>
                      {analysis.score}
                    </span>
                    <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest mt-1">Health Score</p>
@@ -385,27 +385,27 @@ export default function Portfolio() {
 
             {/* Side Pulse Sidebar */}
             <div className="space-y-6">
-               <div className="glass-panel p-8 border-white/[0.08] bg-gradient-to-br from-white/[0.01] to-white/[0.04] shadow-xl">
+               <div className="glass-panel p-4 sm:p-6 md:p-8 border-white/[0.08] bg-gradient-to-br from-white/[0.01] to-white/[0.04] shadow-xl">
                   <h3 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                      <Zap className="w-4 h-4 text-amber-400" /> Deep Analytics
                   </h3>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
                      {[
                        { label: 'System Beta', val: '1.24', sub: 'Aggressive' },
                        { label: 'Ex-Alpha', val: '+4.2%', sub: 'Vs Sector' },
                        { label: 'Drawdown', val: '4.8%', sub: 'Max MTD' },
                        { label: 'Risk Adjusted', val: '7.8', sub: 'Sharpe Ratio' }
                      ].map((stat, i) => (
-                        <div key={i} className="p-4 bg-white/[0.02] border border-white/[0.06] rounded-2xl text-center hover:bg-white/[0.05] transition-all cursor-crosshair">
+                        <div key={i} className="p-3 sm:p-4 bg-white/[0.02] border border-white/[0.06] rounded-2xl text-center hover:bg-white/[0.05] transition-all cursor-crosshair">
                            <p className="text-[9px] font-black text-zinc-600 uppercase tracking-widest mb-1.5">{stat.label}</p>
-                           <p className="text-base font-black text-white font-mono-data mb-0.5">{stat.val}</p>
+                           <p className="text-sm sm:text-base font-black text-white font-mono-data mb-0.5">{stat.val}</p>
                            <p className="text-[8px] font-black text-primary uppercase tracking-tighter">{stat.sub}</p>
                         </div>
                      ))}
                   </div>
                </div>
 
-               <div className="glass-panel p-8 border-primary/20 bg-primary/5 relative overflow-hidden group">
+               <div className="glass-panel p-4 sm:p-6 md:p-8 border-primary/20 bg-primary/5 relative overflow-hidden group">
                   <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-[40px] group-hover:bg-primary/20 transition-all" />
                   <h3 className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-3">Nexus AI Hedge Advice</h3>
                   <p className="text-xs text-zinc-400 leading-relaxed mb-6 font-medium">

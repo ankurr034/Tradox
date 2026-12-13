@@ -117,12 +117,24 @@
 
   --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-family-mono: 'JetBrains Mono', monospace;
+
+  --breakpoint-xs: 375px;
+  --breakpoint-3xl: 1920px;
+  --breakpoint-4xl: 2560px;
 }
 
 @layer base {
-  * {
+  *, ::before, ::after {
+    box-sizing: border-box;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -134,6 +146,24 @@
     padding: 0;
     font-family: var(--font-family-sans);
     overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Responsive media scaling */
+  img, svg, video, canvas, audio, iframe, embed, object {
+    max-width: 100%;
   }
 
   ::selection {
@@ -331,15 +361,58 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   RESPONSIVE BREAKPOINT HELPERS — ALL DEVICE TYPES
-   Mobile-first: 320px → 480px → 640px → 768px → 1024px → 1280px → 1536px
+   RESPONSIVE DESIGN SYSTEM — ALL SCREEN SIZES & FORM FACTORS
+   Foldables (280px–360px) → Compact Phones (361px–480px) →
+   Phablets (481px–640px) → Foldables Open / Small Tablets (641px–768px) →
+   Tablets / iPads (769px–1024px) → Laptops (1025px–1440px) →
+   Desktops & Ultrawide (1441px+)
    ═══════════════════════════════════════════════════════════ */
 
-/* ── Extra Small (phones ≤ 480px) ── */
+/* ── 1. ULTRA-COMPACT & FOLD PHONES (≤ 360px: Galaxy Z Fold, etc.) ── */
+@media (max-width: 360px) {
+  body {
+    font-size: 13px;
+  }
+
+  .glass-panel,
+  .glass-panel-hover {
+    border-radius: 0.5rem !important;
+    padding: 0.5rem !important;
+  }
+
+  .glass-card {
+    border-radius: 0.75rem !important;
+    padding: 0.875rem !important;
+  }
+
+  /* Compact headings on tiny screens */
+  h1 { font-size: clamp(1.25rem, 5vw, 1.6rem) !important; line-height: 1.2 !important; }
+  h2 { font-size: clamp(1.05rem, 4vw, 1.25rem) !important; }
+  h3 { font-size: clamp(0.9rem, 3.5vw, 1.1rem) !important; }
+
+  /* Buttons & actions adapt to narrow space */
+  button, a.button {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Force multi-column stat widgets to stack neatly */
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    gap: 0.5rem !important;
+  }
+
+  /* Micro ticker bar on fold */
+  .ticker-track {
+    animation-duration: 40s;
+    gap: 0.75rem !important;
+  }
+}
+
+/* ── 2. STANDARD SMARTPHONES (361px – 480px) ── */
 @media (max-width: 480px) {
   .glass-panel,
-  .glass-panel-hover,
-  .glass-card {
+  .glass-panel-hover {
     border-radius: 0.75rem;
     padding: 0.75rem;
   }
@@ -353,101 +426,164 @@
     font-size: 14px;
   }
 
-  /* Ensure touch targets are at least 44px */
+  /* Accessible touch targets (44px min) */
   button[type="submit"], input, select, textarea {
     min-height: 44px;
   }
 
-  /* Prevent iOS zoom on number inputs */
-  input {
+  /* Prevent auto-zooming on iOS inputs */
+  input, select, textarea {
     font-size: 16px;
   }
 
-  /* Fix overflow on small screens */
+  /* Compact chart font */
   .recharts-wrapper {
     font-size: 10px;
   }
+
+  /* Bottom drawer safe spacing */
+  .mobile-safe-bottom {
+    padding-bottom: max(5rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
+  }
 }
 
-/* ── Small (phones 481px – 640px) ── */
+/* ── 3. PHABLETS & LARGE PHONES (481px – 640px) ── */
 @media (min-width: 481px) and (max-width: 640px) {
   .glass-panel,
   .glass-panel-hover {
-    border-radius: 0.75rem;
+    border-radius: 0.875rem;
+    padding: 1rem;
   }
 
   .glass-card {
     border-radius: 1.25rem;
+    padding: 1.5rem;
   }
 }
 
-/* ── Medium (tablets 641px – 768px) ── */
+/* ── 4. TABLETS & FOLDABLES UNFOLDED (641px – 768px) ── */
 @media (max-width: 768px) {
   .glass-panel,
   .glass-panel-hover {
     border-radius: 0.75rem;
   }
 
-  /* Simplify heavy blur effects for performance */
+  /* Optimize blur for mobile GPU efficiency */
   .glass-card {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-}
-
-/* ── Large tablets / iPad (769px – 1024px) ── */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .glass-panel,
-  .glass-panel-hover {
-    border-radius: 0.875rem;
-  }
-}
-
-/* ── Safe area insets for notched devices (iPhone X+, etc.) ── */
-@supports (padding: env(safe-area-inset-bottom)) {
-  body {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
-  footer {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
-/* ── Responsive typography scale ── */
-@media (max-width: 640px) {
-  h1 { font-size: clamp(1.5rem, 5vw, 2.25rem) !important; }
-  h2 { font-size: clamp(1.125rem, 4vw, 1.5rem) !important; }
-  h3 { font-size: clamp(1rem, 3.5vw, 1.25rem) !important; }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-  h1 { font-size: clamp(1.75rem, 4vw, 3rem) !important; }
-}
-
-/* ── Responsive table improvements ── */
-@media (max-width: 768px) {
-  table {
-    display: block;
-    overflow-x: auto;
+  /* Data tables: smooth horizontal momentum scroll */
+  .table-responsive-container,
+  .overflow-x-auto {
     -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
   }
 
   table th,
   table td {
     white-space: nowrap;
-    padding: 0.75rem 1rem !important;
+    padding: 0.65rem 0.875rem !important;
     font-size: 0.75rem;
   }
-}
 
-/* ── Ticker animation speed on mobile ── */
-@media (max-width: 768px) {
   .ticker-track {
     animation-duration: 50s;
     gap: 1rem;
   }
+}
+
+/* ── 5. LARGE TABLETS & IPAD PRO (769px – 1024px) ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .glass-panel,
+  .glass-panel-hover {
+    border-radius: 1rem;
+    padding: 1.25rem;
+  }
+
+  .glass-card {
+    border-radius: 1.5rem;
+    padding: 1.75rem;
+  }
+
+  /* Balanced font scale for tablets */
+  h1 { font-size: clamp(1.75rem, 3.5vw, 2.75rem) !important; }
+}
+
+/* ── 6. LAPTOPS & DESKTOPS (1025px – 1440px) ── */
+@media (min-width: 1025px) {
+  .glass-panel,
+  .glass-panel-hover {
+    border-radius: 1.125rem;
+    padding: 1.5rem;
+  }
+
+  .glass-card {
+    border-radius: 1.75rem;
+    padding: 2.25rem;
+  }
+}
+
+/* ── 7. LARGE SCREENS & ULTRAWIDE / 4K (1441px+) ── */
+@media (min-width: 1441px) {
+  .container-responsive {
+    max-width: 88rem;
+  }
+
+  .glass-card {
+    border-radius: 2rem;
+    padding: 2.5rem;
+  }
+}
+
+/* ── 8. DUAL-SCREEN / FOLDABLE SEAM SUPPORT ── */
+@media (horizontal-viewport-segments: 2) {
+  .fold-split-left {
+    width: env(viewport-segment-width 0 0);
+  }
+  .fold-split-right {
+    width: env(viewport-segment-width 1 0);
+  }
+}
+
+/* ── 9. NOTCH & SAFE AREA INSETS (iPhones, Dynamic Islands, Android Cutouts) ── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  footer {
+    padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
+  }
+}
+
+/* ── 10. RECHARTS & CHART RESILIENCE ── */
+.recharts-responsive-container {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.recharts-wrapper {
+  max-width: 100% !important;
+  overflow: hidden;
+}
+
+.recharts-surface {
+  max-width: 100% !important;
+}
+
+/* ── 11. HORIZONTAL SCROLL OVERFLOW CONTAINMENT ── */
+.overflow-touch-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  max-width: 100%;
 }
 
 /* ── Disable heavy effects on low-power devices ── */
@@ -496,6 +632,18 @@
   @media (min-width: 1536px) {
     .container-responsive {
       max-width: 96rem;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .container-responsive {
+      max-width: 110rem;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .container-responsive {
+      max-width: 130rem;
     }
   }
 }

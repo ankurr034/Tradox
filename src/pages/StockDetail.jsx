@@ -13,6 +13,7 @@ import {
   LineChart, Line, ComposedChart, Legend, BarChart, Bar, PieChart, Pie, Cell, Brush
 } from 'recharts';
 import useSocket from '../hooks/useSocket';
+import useMarketSession from '../hooks/useMarketSession';
 import useCachedData from '../hooks/useCachedData';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { formatTradingViewSymbol } from '../utils/symbolFormatter';
@@ -79,8 +80,31 @@ const TVWidgetWrapper = React.memo(({ tvSymbol }) => {
   );
 }, (prevProps, nextProps) => prevProps.tvSymbol === nextProps.tvSymbol);
 
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    const validEntries = payload.filter(entry => entry && entry.value !== undefined && entry.name);
+    if (!validEntries.length) return null;
+    return (
+      <div className="glass-panel p-3 border border-white/[0.08] shadow-2xl z-50 bg-[#060b18]/90">
+        {label && <p className="text-zinc-500 text-[10px] mb-1.5 font-bold uppercase tracking-widest">{label}</p>}
+        {validEntries.map((entry, index) => (
+          <div key={index} className="flex items-center gap-2 text-xs font-medium py-0.5">
+            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color || '#fff' }} />
+            <span className="text-zinc-400">{entry.name}:</span>
+            <span className="text-white font-bold font-mono-data">
+              {typeof entry.value === 'number' ? entry.value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : entry.value}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 export default function StockDetail() {
   const toast = useToast();
+  const session = useMarketSession(false);
   const { tickerId } = useParams();
   const { user, isLiveMode, brokerConnected } = useUser();
   const activeTicker = tickerId; // centralized activeTicker state
@@ -105,14 +129,26 @@ export default function StockDetail() {
   // Formatted symbol using useMemo
   const tvSymbol = React.useMemo(() => formatTradingViewSymbol(tickerId, exchange), [tickerId, exchange]);
 
-  const { data, isLoading: loadingData, isFetching: fetchingData, error: errData } = useCachedData(`${API_BASE_URL}/api/stock/${activeTicker}?range_type=${timeRange}`, { ttl: 120000, enabled: !!user && !!activeTicker, cacheKey: `stock_${activeTicker}_${timeRange}` });
-  const { data: historyRes, isLoading: loadingHistory } = useCachedData(`${API_BASE_URL}/api/history?symbol=${activeTicker}&range_type=${timeRange}`, { ttl: 60000, enabled: !!user && !!activeTicker, cacheKey: `history_${activeTicker}_${timeRange}` });
-  const { data: newsRes, isLoading: loadingNews } = useCachedData(`${API_BASE_URL}/api/news?symbol=${activeTicker}`, { ttl: 300000, enabled: !!user && !!activeTicker, cacheKey: `news_${activeTicker}` });
-  const { data: cdslRes } = useCachedData(`${API_BASE_URL}/api/cdsl/status/${activeTicker}?user_id=${user?.id}`, { ttl: 300000, enabled: !!user && !!activeTicker, cacheKey: `cdsl_${activeTicker}` });
+  const { data, isLoading: loadingData, isFetching: fetchingData, error: errData } = useCachedData(
+    activeTicker ? `${API_BASE_URL}/api/stock/${activeTicker}?range_type=${timeRange}` : null,
+    { ttl: 120000, enabled: !!activeTicker, cacheKey: `stock_${activeTicker}_${timeRange}` }
+  );
+  const { data: historyRes, isLoading: _loadingHistory } = useCachedData(
+    activeTicker ? `${API_BASE_URL}/api/history?symbol=${activeTicker}&range_type=${timeRange}` : null,
+    { ttl: 60000, enabled: !!activeTicker, cacheKey: `history_${activeTicker}_${timeRange}` }
+  );
+  const { data: newsRes, isLoading: _loadingNews } = useCachedData(
+    activeTicker ? `${API_BASE_URL}/api/news?symbol=${activeTicker}` : null,
+    { ttl: 300000, enabled: !!activeTicker, cacheKey: `news_${activeTicker}` }
+  );
+  const { data: cdslRes } = useCachedData(
+    activeTicker && user?.id ? `${API_BASE_URL}/api/cdsl/status/${activeTicker}?user_id=${user.id}` : null,
+    { ttl: 300000, enabled: !!user?.id && !!activeTicker, cacheKey: `cdsl_${activeTicker}` }
+  );
 
-  const historyData = React.useMemo(() => historyRes?.history || [], [historyRes]);
-  const newsData = newsRes?.news || [];
-  const loading = loadingData || loadingHistory || loadingNews;
+  const historyData = React.useMemo(() => (historyRes?.history && historyRes.history.length > 0) ? historyRes.history : (data?.history || []), [historyRes, data]);
+  const newsData = (newsRes?.news && newsRes.news.length > 0) ? newsRes.news : (data?.news || []);
+  const loading = loadingData && !data;
   const error = errData;
 
   useEffect(() => {
@@ -143,16 +179,19 @@ export default function StockDetail() {
       if (match) {
         const val = typeof match.price === 'number' ? match.price : (match.value ? parseFloat(match.value.replace(/₹/g, '').replace(/,/g, '')) : parseFloat(match.price));
         if (!isNaN(val) && val > 0) {
-          Promise.resolve().then(() => {
-            setLivePrice(val);
-            if (orderMode === 'Market') {
-              setPrice(val);
-            }
-          });
+          // If market is open, accept live ticks. If closed, only initialize once to the closed price.
+          if (session.isMarketOpen || !livePrice) {
+            Promise.resolve().then(() => {
+              setLivePrice(val);
+              if (orderMode === 'Market') {
+                setPrice(val);
+              }
+            });
+          }
         }
       }
     }
-  }, [socketData, activeTicker, orderMode]);
+  }, [socketData, activeTicker, orderMode, session.isMarketOpen, livePrice]);
 
   const fetchBalance = useCallback(async () => {
     if (!user) return;
@@ -200,6 +239,11 @@ export default function StockDetail() {
 
   const handleOrder = async (e) => {
     if (e) e.preventDefault();
+
+    if (!user) {
+      toast.error('Please log in to place orders');
+      return;
+    }
     
     const currentPriceVal = data?.current_price || 0;
     const tradePrice = orderMode === 'Market' ? currentPriceVal : price;
@@ -315,51 +359,60 @@ export default function StockDetail() {
 
   // Generate Prediction Data Array for Chart
   const predictionData = React.useMemo(() => {
-    if (!filteredData || filteredData.length === 0 || !data?.prediction) return [];
-    
-    // Take the last 20 days of history
-    const recentHistory = filteredData.slice(-20).map(d => ({
-      date: d.date,
-      price: d.close,
-      isPrediction: false
-    }));
-    
-    const lastPoint = recentHistory[recentHistory.length - 1];
-    
-    // Create 5 future prediction points
-    const futurePoints = [];
-    let currentPredPrice = lastPoint.price;
-    const targetPredPrice = data.prediction;
-    const step = (targetPredPrice - currentPredPrice) / 5;
-    
-    for (let i = 1; i <= 5; i++) {
-      const nextDate = new Date();
-      nextDate.setDate(nextDate.getDate() + i);
-      futurePoints.push({
-        date: nextDate.toISOString().split('T')[0],
-        prediction: currentPredPrice + (step * i),
-        isPrediction: true
-      });
+    const predVal = Number(data?.prediction);
+    if (!predVal || isNaN(predVal)) return [];
+
+    if (filteredData && filteredData.length > 0) {
+      // Take the last 20 days of history
+      const recentHistory = filteredData.slice(-20).map(d => ({
+        date: d.date,
+        price: d.close,
+        isPrediction: false
+      }));
+
+      const lastPoint = recentHistory[recentHistory.length - 1];
+      const currentPredPrice = (typeof lastPoint?.price === 'number') ? lastPoint.price : (currentPrice || predVal);
+      const step = (predVal - currentPredPrice) / 5;
+
+      const futurePoints = [];
+      for (let i = 1; i <= 5; i++) {
+        const nextDate = new Date();
+        nextDate.setDate(nextDate.getDate() + i);
+        futurePoints.push({
+          date: nextDate.toISOString().split('T')[0],
+          prediction: currentPredPrice + (step * i),
+          isPrediction: true
+        });
+      }
+
+      // Link the last actual point to the prediction line so it connects seamlessly
+      if (lastPoint) {
+        lastPoint.prediction = lastPoint.price;
+      }
+
+      return [
+        ...recentHistory,
+        ...futurePoints
+      ];
+    } else if (currentPrice) {
+      // Clean fallback if historical candles are still loading
+      const fallbackPoints = [];
+      const step = (predVal - currentPrice) / 5;
+      for (let i = 0; i <= 5; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        fallbackPoints.push({
+          date: d.toISOString().split('T')[0],
+          price: i === 0 ? currentPrice : undefined,
+          prediction: currentPrice + (step * i),
+          isPrediction: i > 0
+        });
+      }
+      return fallbackPoints;
     }
-    
-    // Link the last actual point to the prediction line so it connects seamlessly
-    return [
-      ...recentHistory,
-      { date: lastPoint.date, prediction: lastPoint.price, isPrediction: true },
-      ...futurePoints
-    ];
-  }, [filteredData, data]);
 
-
-
-  if (!user) {
-     return <div className="flex flex-col items-center justify-center py-20 text-center">
-        <UserIcon className="w-16 h-16 text-zinc-700 mb-4" />
-        <h2 className="text-2xl font-bold text-white mb-2">Login Required</h2>
-        <p className="text-zinc-500 mb-6">Please log in to view detailed stock insights and place orders.</p>
-        <Link to="/login" className="px-6 py-3 bg-primary text-black font-bold rounded-xl">Go to Login</Link>
-     </div>
-  }
+    return [];
+  }, [filteredData, data, currentPrice]);
 
   return (
     <div className="space-y-6 pb-20">
@@ -422,13 +475,18 @@ export default function StockDetail() {
                  </div>
                </div>
  
-               <div className="mt-4 flex items-end gap-4">
-                <h2 className="text-4xl font-extrabold font-mono-data">₹{currentPrice.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</h2>
-                <p className={`text-lg font-bold flex items-center pb-1 font-mono-data ${isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
+               <div className="mt-4 flex flex-wrap items-baseline sm:items-end gap-2 sm:gap-4">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-mono-data">₹{currentPrice.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</h2>
+                <p className={`text-base sm:text-lg font-bold flex items-center pb-1 font-mono-data ${isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
                   {isPositive ? <ArrowUpRight className="w-5 h-5 mr-0.5" /> : <ArrowDownRight className="w-5 h-5 mr-0.5" />}
                   {isPositive ? '+' : ''}{dayChange.toFixed(2)} ({isPositive ? '+' : ''}{dayChangePercent.toFixed(2)}%)
                 </p>
-                <span className="text-xs text-zinc-600 pb-1.5 font-bold">Market {isLiveMode ? 'Real-Time' : 'Simulated'}</span>
+                <div className="flex items-center gap-1.5 pb-1">
+                  <span className={`inline-block w-2 h-2 rounded-full ${session.isMarketOpen ? 'bg-emerald-500 animate-pulse' : 'bg-zinc-400'}`} />
+                  <span className={`text-xs font-bold ${session.isMarketOpen ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                    {session.isMarketOpen ? 'Live Price (Market Open)' : 'Closed Price (Market Closed)'}
+                  </span>
+                </div>
               </div>
 
               {/* AI Badges */}
@@ -446,7 +504,7 @@ export default function StockDetail() {
 
             {/* Main Chart - TradingView Advanced */}
             <ErrorBoundary componentName="AdvancedChart" activeTicker={activeTicker}>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="h-[500px] w-full relative group rounded-xl overflow-hidden border border-white/[0.04]">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="h-[320px] sm:h-[420px] md:h-[500px] w-full relative group rounded-xl overflow-hidden border border-white/[0.04]">
                 <TVWidgetWrapper tvSymbol={tvSymbol} />
               </motion.div>
             </ErrorBoundary>
@@ -472,8 +530,8 @@ export default function StockDetail() {
                 </div>
 
                 {/* AI Prediction Recharts Graph */}
-                <div className="w-full h-40 bg-[#060b18]/50 rounded-xl border border-white/[0.04] p-3">
-                   <ResponsiveContainer width="100%" height="100%">
+                <div className="w-full h-40 bg-[#060b18]/50 rounded-xl border border-white/[0.04] p-3 min-w-0">
+                   <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={100}>
                      <ComposedChart data={predictionData}>
                        <defs>
                          <linearGradient id="colorPred" x1="0" y1="0" x2="0" y2="1">
@@ -486,7 +544,7 @@ export default function StockDetail() {
                        <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 1 }} />
                        <Line type="monotone" dataKey="price" stroke="#00d4aa" strokeWidth={2} dot={false} name="Actual Price" />
                        <Line type="monotone" dataKey="prediction" stroke={data.prediction > currentPrice ? "#10b981" : "#ef4444"} strokeWidth={2} strokeDasharray="5 5" dot={{ r: 3 }} name="AI Prediction" />
-                       <Area type="monotone" dataKey="prediction" fill="url(#colorPred)" stroke="none" />
+                       <Area type="monotone" dataKey="prediction" fill="url(#colorPred)" stroke="none" tooltipType="none" />
                      </ComposedChart>
                    </ResponsiveContainer>
                 </div>
@@ -511,7 +569,7 @@ export default function StockDetail() {
             <ErrorBoundary componentName="Financials" activeTicker={activeTicker}>
             <div className="pt-4 border-t border-white/[0.04]">
               <h3 className="text-lg font-bold text-white mb-5">Fundamentals</h3>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-4">
                 {[
                   { label: 'Market Cap', value: (data.fundamentals?.market_cap && data.fundamentals.market_cap !== 'N/A') ? `₹${(data.fundamentals.market_cap / 10000000).toFixed(2)}Cr` : 'N/A' },
                   { label: 'P/E Ratio', value: (typeof data.fundamentals?.pe_ratio === 'number') ? data.fundamentals.pe_ratio.toFixed(2) : 'N/A' },
@@ -592,13 +650,13 @@ export default function StockDetail() {
               <div className="flex border-b border-white/[0.06]">
                 <button
                   onClick={() => setOrderType('BUY')}
-                  className={`flex-1 py-4 font-extrabold text-xs tracking-widest transition-all ${orderType === 'BUY' ? 'bg-emerald-500/10 text-emerald-400 border-b-2 border-emerald-400' : 'text-zinc-600 hover:text-white hover:bg-white/[0.02]'}`}
+                  className={`flex-1 py-4 font-extrabold text-xs tracking-widest transition-all ${orderType === 'BUY' ? 'bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 border-b-2 border-emerald-500' : 'text-zinc-600 hover:text-white hover:bg-white/[0.02]'}`}
                 >
                   BUY
                 </button>
                 <button
                   onClick={() => setOrderType('SELL')}
-                  className={`flex-1 py-4 font-extrabold text-xs tracking-widest transition-all ${orderType === 'SELL' ? 'bg-red-500/10 text-red-400 border-b-2 border-red-400' : 'text-zinc-600 hover:text-white hover:bg-white/[0.02]'}`}
+                  className={`flex-1 py-4 font-extrabold text-xs tracking-widest transition-all ${orderType === 'SELL' ? 'bg-red-500/20 text-red-500 dark:text-red-400 border-b-2 border-red-500' : 'text-zinc-600 hover:text-white hover:bg-white/[0.02]'}`}
                 >
                   SELL
                 </button>
@@ -715,13 +773,15 @@ export default function StockDetail() {
                 <button
                   onClick={handleOrder}
                   disabled={isLiveMode && !brokerConnected}
-                  className={`w-full py-4 rounded-xl font-extrabold text-base transition-all active:scale-[0.98] shadow-lg tracking-wider disabled:opacity-50 disabled:grayscale
-                    ${orderType === 'BUY'
-                      ? 'bg-gradient-to-r from-emerald-500 to-primary text-black hover:shadow-primary/20'
-                      : 'bg-gradient-to-r from-red-500 to-rose-400 text-white hover:shadow-red-500/20'
+                  className={`w-full py-4 rounded-xl font-extrabold text-base transition-all active:scale-[0.98] shadow-lg tracking-wider disabled:opacity-50 disabled:grayscale text-white
+                    ${!user
+                      ? 'bg-primary text-black hover:bg-primary/90'
+                      : orderType === 'BUY'
+                        ? 'bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 shadow-emerald-600/30'
+                        : 'bg-red-600 hover:bg-red-500 active:bg-red-700 shadow-red-600/30'
                     }`}
                 >
-                  {orderType} {tickerId.replace('.NS', '')}
+                  {!user ? 'Login to Trade' : `${orderType} ${tickerId.replace('.NS', '')}`}
                 </button>
               </div>
             </motion.div>
@@ -744,23 +804,3 @@ export default function StockDetail() {
     </div>
   );
 }
-
-const CustomTooltip = ({ active, payload, label }) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="glass-panel p-3 border border-white/[0.08] shadow-2xl z-50 bg-[#060b18]/90">
-        <p className="text-zinc-500 text-[10px] mb-1.5 font-bold uppercase tracking-widest">{label}</p>
-        {payload.map((entry, index) => (
-          <div key={index} className="flex items-center gap-2 text-xs font-medium py-0.5">
-            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color || '#fff' }} />
-            <span className="text-zinc-400">{entry.name}:</span>
-            <span className="text-white font-bold font-mono-data">
-              {typeof entry.value === 'number' ? entry.value.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : entry.value}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-  return null;
-};

@@ -25,18 +25,18 @@ export default function Resources() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8 border border-white/5 bg-gradient-to-br from-indigo-500/5 to-primary/5"
+        className="relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8 border border-white/5 bg-gradient-to-br from-indigo-500/5 to-primary/5"
       >
         <div className="relative flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-indigo-500 flex items-center justify-center shadow-xl">
-              <FileText className="w-7 h-7 text-white" />
+            <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-gradient-to-br from-primary to-indigo-500 flex items-center justify-center shadow-xl shrink-0">
+              <FileText className="w-6 sm:w-7 h-6 sm:h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-white flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
                  Nexus Resource Hub
               </h1>
-              <p className="text-zinc-400 text-sm mt-1">Institutional resources, documentation, models, and policy metrics.</p>
+              <p className="text-zinc-400 text-xs sm:text-sm mt-1">Institutional resources, documentation, models, and policy metrics.</p>
             </div>
           </div>
         </div>
@@ -46,12 +46,12 @@ export default function Resources() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         
         {/* Sidebar Tabs */}
-        <div className="space-y-1.5 lg:col-span-1">
+        <div className="flex lg:flex-col gap-1.5 overflow-x-auto min-w-0 max-w-full pb-2 lg:pb-0 hide-scrollbar lg:col-span-1">
           {TABS.map(tab => (
             <button
               key={tab.key}
               onClick={() => handleTabChange(tab.key)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 border text-left ${
+              className={`w-auto lg:w-full whitespace-nowrap shrink-0 lg:shrink lg:whitespace-normal flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 border text-left ${
                 activeTab === tab.key
                   ? 'bg-primary/20 text-primary border-primary/30'
                   : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-zinc-300'

@@ -18,6 +18,7 @@ import Navbar from './components/Navbar';
 import CommandBar from './components/CommandBar';
 import LiveTickerStrip from './components/LiveTickerStrip';
 import Footer from './components/Footer';
+import BottomNav from './components/BottomNav';
 import PremiumOverlay from './components/PremiumOverlay';
 import SmartAlerts from './components/SmartAlerts';
 const Explore = React.lazy(() => import('./pages/Explore'));
@@ -181,11 +182,12 @@ function App() {
                   <Navbar />
                   <CommandBar />
 
-                  <main className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 relative z-10 min-h-[80vh]">
+                  <main className="w-full max-w-7xl mx-auto px-2.5 xs:px-3 sm:px-4 md:px-6 lg:px-8 py-3 xs:py-4 sm:py-6 lg:py-8 pb-20 sm:pb-24 lg:pb-8 relative z-10 min-h-[80vh] min-w-0 overflow-x-hidden">
                     <AnimatedRoutes />
                   </main>
 
                   <Footer />
+                  <BottomNav />
                   <SmartAlerts />
                 </div>
               </SocketProvider>

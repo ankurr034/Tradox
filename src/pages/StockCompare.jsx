@@ -73,7 +73,7 @@ export default function StockCompare() {
           <button onClick={handleCompare}
             className="px-5 py-2.5 bg-primary text-black font-black text-xs uppercase tracking-widest rounded-xl hover:bg-primary-hover transition-all">Compare</button>
         </div>
-        <div className="flex gap-2 mt-3">
+        <div className="flex flex-wrap gap-2 mt-3">
           <span className="text-[9px] font-black text-zinc-700 uppercase tracking-widest py-1">Quick:</span>
           {PRESET_COMPARISONS.map(p => (
             <button key={p.label} onClick={() => { setInputVal(p.symbols); setSymbols(p.symbols); }}
@@ -93,7 +93,7 @@ export default function StockCompare() {
           </div>
 
           {/* Price Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {data.stocks.map((s, i) => (
               <motion.div key={s.symbol} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
                 onClick={() => navigate(`/stock/${s.symbol}`)}
@@ -154,8 +154,8 @@ export default function StockCompare() {
             <div className="p-5 border-b border-white/[0.04]">
               <h3 className="text-xs font-black text-zinc-500 uppercase tracking-[0.2em]">Fundamental Comparison</h3>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+              <table className="w-full min-w-[500px] text-sm">
                 <thead>
                   <tr className="border-b border-white/[0.04]">
                     <th className="text-left p-4 text-[10px] font-black text-zinc-600 uppercase tracking-widest">Metric</th>

@@ -101,18 +101,18 @@ export default function PaymentPortal({ isOpen, onClose, amount, onPaymentSucces
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="w-full max-w-md bg-[#0a0f1d]/90 border border-white/[0.08] rounded-2xl shadow-2xl relative overflow-hidden z-10"
+          className="w-full max-w-md bg-[#0a0f1d]/90 border border-white/[0.08] rounded-2xl shadow-2xl relative overflow-hidden z-10 max-h-[90vh] flex flex-col"
         >
-          <div className="h-1 bg-gradient-to-r from-emerald-500 to-blue-500 w-full" />
+          <div className="h-1 bg-gradient-to-r from-emerald-500 to-blue-500 w-full shrink-0" />
           
           <button 
             onClick={onClose}
-            className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-300 transition-colors p-1"
+            className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-300 transition-colors p-1 z-20"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="p-6">
+          <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                 <Lock className="w-5 h-5" />

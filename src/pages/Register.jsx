@@ -122,7 +122,7 @@ export default function Register() {
 
 
   return (
-    <div className="flex items-center justify-center min-h-[85vh] py-4 sm:py-10 px-3 sm:px-4 relative overflow-hidden">
+    <div className="flex items-center justify-center min-h-[85vh] py-3 xs:py-4 sm:py-10 px-2 xs:px-3 sm:px-4 relative overflow-hidden">
       <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-primary/[0.03] rounded-full blur-[200px] -z-10 pointer-events-none" />
       <div className="fixed bottom-0 left-0 w-[600px] h-[600px] bg-secondary/[0.03] rounded-full blur-[150px] -z-10 pointer-events-none" />
 
@@ -131,7 +131,7 @@ export default function Register() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-xl"
       >
-        <div className="glass-card p-5 sm:p-8 md:p-10 relative overflow-hidden">
+        <div className="glass-card p-4 xs:p-5 sm:p-8 md:p-10 relative overflow-hidden">
           {/* Decorative glow */}
           <div className="absolute -top-16 -right-16 w-40 h-40 bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
 

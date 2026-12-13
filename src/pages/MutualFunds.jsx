@@ -440,25 +440,25 @@ export default function MutualFunds() {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-2xl bg-surface border border-white/[0.08] rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.5)]"
+              className="relative w-full max-w-2xl bg-surface border border-white/[0.08] rounded-3xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.5)] max-h-[90vh] flex flex-col"
             >
-              <div className="p-8 space-y-8 text-left">
+              <div className="p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8 text-left overflow-y-auto custom-scrollbar">
                 <div className="flex justify-between items-start">
-                  <div className="flex items-center gap-5">
-                    <div className="w-16 h-16 rounded-2xl border border-white/10 flex items-center justify-center" style={{ backgroundColor: `${selectedFund.color}15` }}>
-                      <span className="font-black text-3xl" style={{ color: selectedFund.color }}>{selectedFund.name.charAt(0)}</span>
+                  <div className="flex items-center gap-3 sm:gap-5">
+                    <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-xl sm:rounded-2xl border border-white/10 flex items-center justify-center shrink-0" style={{ backgroundColor: `${selectedFund.color}15` }}>
+                      <span className="font-black text-2xl sm:text-3xl" style={{ color: selectedFund.color }}>{selectedFund.name.charAt(0)}</span>
                     </div>
                     <div>
-                      <h2 className="text-2xl font-black text-white leading-tight">{selectedFund.name}</h2>
+                      <h2 className="text-lg sm:text-2xl font-black text-white leading-tight">{selectedFund.name}</h2>
                       <div className="text-zinc-500 font-bold uppercase tracking-widest text-xs mt-1">{selectedFund.category}</div>
                     </div>
                   </div>
-                  <button onClick={() => setSelectedFund(null)} className="p-2 hover:bg-white/5 rounded-xl transition-colors cursor-pointer">
-                    <X className="w-6 h-6 text-zinc-500" />
+                  <button onClick={() => setSelectedFund(null)} className="p-2 hover:bg-white/5 rounded-xl transition-colors cursor-pointer shrink-0">
+                    <X className="w-5 sm:w-6 h-5 sm:h-6 text-zinc-500" />
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                   <div className="bg-white/[0.03] p-4 rounded-2xl border border-white/[0.04]">
                     <div className="text-[10px] uppercase font-black text-zinc-600 mb-1">Returns (3Y)</div>
                     <div className="text-lg font-black text-emerald-400">{selectedFund.returns3Y}</div>
@@ -499,7 +499,7 @@ export default function MutualFunds() {
                       </div>
                     </div>
 
-                    <div className="pt-4 flex gap-4">
+                    <div className="pt-4 flex flex-col sm:flex-row gap-3 sm:gap-4">
                       <button
                         onClick={() => {
                           setInvestType('sip');

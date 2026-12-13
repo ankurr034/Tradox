@@ -203,11 +203,11 @@ export default function AdminDashboard() {
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-8 pb-20">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-white flex items-center gap-3">
-            <ShieldAlert className="w-8 h-8 text-rose-500" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+            <ShieldAlert className="w-7 sm:w-8 h-7 sm:h-8 text-rose-500 shrink-0" />
             Operations Command Center
           </h1>
-          <p className="text-zinc-500 mt-2 font-medium">Real-time broker telemetry, gateway health, and systemic diagnostics.</p>
+          <p className="text-zinc-500 mt-2 text-xs sm:text-sm font-medium">Real-time broker telemetry, gateway health, and systemic diagnostics.</p>
         </div>
         <div className="flex items-center gap-3">
            <button 
@@ -221,7 +221,7 @@ export default function AdminDashboard() {
 
       {/* Broker Health Matrix */}
       <h2 className="text-xl font-bold text-white flex items-center gap-2 mb-4"><Server className="w-5 h-5 text-primary" /> Active Broker Gateways</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         {liveStats.map((broker) => (
           <div key={broker.activeAdapter} className="glass-panel p-6 border-t-4 border-t-white/[0.1] relative overflow-hidden group">
             
@@ -370,7 +370,7 @@ export default function AdminDashboard() {
       <h2 className="text-xl font-bold text-white flex items-center gap-2 mb-4 mt-8">
         <Activity className="w-5 h-5 text-primary" /> BullMQ Background Workers
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
         {queueStats ? (
           Object.entries(queueStats).map(([name, stats]) => {
             const isOffline = stats === 'offline';
@@ -539,7 +539,7 @@ export default function AdminDashboard() {
           <h3 className="text-lg font-bold text-white mb-6">Real-Time Simulator Telemetry</h3>
           
           {loadTestStats ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
               <div>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mb-1">Simulator Status</p>
                 <p className={`text-xl font-black uppercase ${
@@ -571,7 +571,7 @@ export default function AdminDashboard() {
 
               {/* Progress Bar */}
               {loadTestStats.status === 'running' && (
-                <div className="col-span-4 pt-4">
+                <div className="col-span-2 md:col-span-4 pt-4">
                   <div className="flex justify-between text-xs text-zinc-500 mb-1">
                     <span>Elapsed: {loadTestStats.elapsedSeconds}s</span>
                     <span>Target: {scaleDuration}s</span>

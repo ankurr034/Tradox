@@ -74,11 +74,11 @@ export default function BrokerLink() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-6xl mx-auto space-y-10 pb-20">
       
       {/* Hero Link Section */}
-      <div className="relative rounded-[40px] overflow-hidden border border-white/[0.08] bg-gradient-to-br from-[#060b18] via-surface to-surface p-10 md:p-16 shadow-[0_50px_100px_rgba(0,0,0,0.5)]">
+      <div className="relative rounded-2xl sm:rounded-3xl md:rounded-[40px] overflow-hidden border border-white/[0.08] bg-gradient-to-br from-[#060b18] via-surface to-surface p-5 sm:p-10 md:p-16 shadow-[0_50px_100px_rgba(0,0,0,0.5)]">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none" />
         
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-16">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 sm:gap-16">
           <div className="max-w-xl text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-4 mb-6">
                <span className="px-3 py-1 bg-primary/15 text-primary border border-primary/20 text-[10px] font-black uppercase tracking-widest rounded-full">Secure API Gateway</span>
@@ -88,14 +88,14 @@ export default function BrokerLink() {
                  <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-widest flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> ISO 27001 Certified</span>
                )}
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-8">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-white leading-tight mb-4 sm:mb-8">
               Bridge your <span className="text-gradient">Broker API</span> to Nexus AI
             </h1>
-            <div className="space-y-8">
-              <p className="text-zinc-500 text-lg leading-relaxed font-medium">
+            <div className="space-y-6 sm:space-y-8">
+              <p className="text-zinc-500 text-base sm:text-lg leading-relaxed font-medium">
                 Sync your external demat account with Nexus AI for seamless live trade execution and portfolio tracking.
               </p>
-              <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-sm font-bold text-zinc-400">
+              <div className="grid grid-cols-1 xs:grid-cols-2 gap-y-3 sm:gap-y-4 gap-x-4 sm:gap-x-8 text-sm font-bold text-zinc-400">
                  <div className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-emerald-400" /> T-Zero Latency</div>
                  <div className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-emerald-400" /> Auto CDSL E-DIS</div>
                  <div className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-emerald-400" /> Tax Shield Reports</div>
@@ -105,13 +105,13 @@ export default function BrokerLink() {
           </div>
 
           <div className="flex-1 w-full max-w-md">
-            <div className="glass-panel p-10 space-y-8 relative border-white/[0.08] shadow-2xl backdrop-blur-3xl rounded-[32px]">
+            <div className="glass-panel p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8 relative border-white/[0.08] shadow-2xl backdrop-blur-3xl rounded-2xl sm:rounded-[32px]">
                 <div className="flex justify-between items-center mb-2">
                    <h3 className="text-xs font-black text-white uppercase tracking-[0.2em]">Select Provider</h3>
                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
                 
-                <div className="grid grid-cols-2 gap-5">
+                <div className="grid grid-cols-2 gap-3 sm:gap-5">
                    {BROKERS.map((broker) => (
                       <motion.button
                         key={broker.id}
@@ -150,7 +150,7 @@ export default function BrokerLink() {
                initial={{ scale: 0.9, opacity: 0, y: 40 }} 
                animate={{ scale: 1, opacity: 1, y: 0 }}
                exit={{ scale: 0.9, opacity: 0, y: 40 }}
-               className="relative w-full max-w-lg bg-[#0a0f1a] border border-white/[0.08] rounded-[48px] overflow-hidden p-12 text-center shadow-[0_50px_100px_rgba(0,0,0,0.8)]"
+               className="relative w-full max-w-lg bg-[#0a0f1a] border border-white/[0.08] rounded-2xl sm:rounded-[48px] overflow-hidden p-6 sm:p-12 text-center shadow-[0_50px_100px_rgba(0,0,0,0.8)] max-h-[90vh] overflow-y-auto custom-scrollbar"
              >
                 {(connectionState === 'connecting' || connectionState === 'authenticating') ? (
                     <div className="space-y-12 py-10">

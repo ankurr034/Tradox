@@ -132,7 +132,7 @@ export default function PriceTargets() {
             </div>
 
             {/* Consensus Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6">
               {[
                 { label: 'Mean Target', value: `₹${(data.consensus?.mean_target || 0).toLocaleString()}`, upside: (((data.consensus?.mean_target || 0) - (data.current_price || 1)) / (data.current_price || 1) * 100).toFixed(1) },
                 { label: 'Median Target', value: `₹${(data.consensus?.median_target || 0).toLocaleString()}`, upside: (((data.consensus?.median_target || 0) - (data.current_price || 1)) / (data.current_price || 1) * 100).toFixed(1) },
@@ -229,8 +229,8 @@ export default function PriceTargets() {
             <h3 className="text-xs font-black text-white uppercase tracking-widest mb-5 flex items-center gap-2">
               <Star className="w-4 h-4 text-amber-400" /> Analyst Breakdown
             </h3>
-            <div className="overflow-x-auto">
-              <table className="w-full">
+            <div className="overflow-x-auto min-w-0 max-w-full">
+              <table className="w-full min-w-[600px]">
                 <thead>
                   <tr className="border-b border-white/[0.04]">
                     {['Firm', 'Tier', 'Target', 'Upside', 'Rating', 'Confidence', 'Updated'].map(h => (

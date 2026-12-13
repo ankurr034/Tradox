@@ -50,9 +50,14 @@ export default function GoogleSignInButton({ label = 'Continue with Google', onS
         setBusy(false);
       }
     },
-    onError: () => {
+    onError: (errorResponse) => {
       setBusy(false);
-      toast.error('Google sign-in was cancelled or failed');
+      console.warn('Google sign-in error:', errorResponse);
+      if (errorResponse?.error === 'access_denied') {
+        toast.error('Google OAuth Access Denied: User not added in Google Cloud Console test users or origin not allowed.');
+      } else {
+        toast.error('Google sign-in was cancelled or origin is not authorized. Try Quick Demo Login below.');
+      }
     },
   });
 

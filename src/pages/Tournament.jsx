@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Medal, Crown, Flame, Target, Users, Clock, TrendingUp, ArrowUp, ArrowDown, Zap, Award, Star, ChevronRight, Loader2 } from 'lucide-react';
 import axios from 'axios';
 import { useUser } from '../context/UserContext';
@@ -72,7 +72,7 @@ export default function Tournament() {
       {/* Tournament Banner */}
       {tournament && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 border border-amber-500/20 p-8">
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-transparent to-purple-500/10 border border-amber-500/20 p-4 sm:p-6 md:p-8">
           <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-[100px]" />
           
           <div className="relative z-10">
@@ -80,26 +80,26 @@ export default function Tournament() {
               <div className="w-3 h-3 rounded-full bg-amber-400 animate-pulse" />
               <span className="text-[10px] font-black text-amber-400 uppercase tracking-[0.2em]">LIVE TOURNAMENT</span>
             </div>
-            <h2 className="text-2xl font-black text-white mb-2">{tournament.name}</h2>
-            <p className="text-sm text-zinc-400 mb-6 max-w-lg">{tournament.description}</p>
+            <h2 className="text-xl sm:text-2xl font-black text-white mb-2">{tournament.name}</h2>
+            <p className="text-xs sm:text-sm text-zinc-400 mb-6 max-w-lg">{tournament.description}</p>
 
-            <div className="grid grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
               {[
                 { icon: <Target size={16} />, label: 'Prize Pool', value: tournament.prize_pool, color: 'text-amber-400' },
                 { icon: <Users size={16} />, label: 'Participants', value: totalParticipants.toLocaleString(), color: 'text-blue-400' },
                 { icon: <Clock size={16} />, label: 'Days Left', value: tournament.days_remaining, color: 'text-emerald-400' },
                 { icon: <Zap size={16} />, label: 'Starting Capital', value: '₹10L', color: 'text-purple-400' },
               ].map((s, i) => (
-                <div key={i} className="bg-white/[0.03] rounded-2xl p-4 border border-white/[0.04]">
+                <div key={i} className="bg-white/[0.03] rounded-2xl p-3 sm:p-4 border border-white/[0.04]">
                   <div className={`flex items-center gap-2 ${s.color} mb-2`}>{s.icon}<span className="text-[9px] font-black uppercase tracking-widest">{s.label}</span></div>
-                  <p className={`text-xl font-black ${s.color}`}>{s.value}</p>
+                  <p className={`text-lg sm:text-xl font-black ${s.color}`}>{s.value}</p>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <button onClick={handleJoin} disabled={joining}
-                className="flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-black uppercase tracking-widest rounded-2xl hover:from-amber-400 hover:to-amber-500 transition-all shadow-[0_20px_40px_rgba(245,158,11,0.2)] text-sm disabled:opacity-50">
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-black uppercase tracking-widest rounded-2xl hover:from-amber-400 hover:to-amber-500 transition-all shadow-[0_20px_40px_rgba(245,158,11,0.2)] text-sm disabled:opacity-50">
                 {joining ? 'Joining...' : <>Join Now <ChevronRight size={16} /></>}
               </button>
               <div className="text-xs text-zinc-600 max-w-xs">

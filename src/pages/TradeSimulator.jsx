@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Shield, PlayCircle, BarChart2, Activity, Zap, Server, StopCircle, RefreshCw } from 'lucide-react';
 import axios from '../utils/axiosSetup';
 import { useUser } from '../context/UserContext';
@@ -57,22 +58,22 @@ export default function TradeSimulator() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl p-8 border border-white/5"
+        className="relative overflow-hidden rounded-2xl p-5 sm:p-8 border border-white/5"
         style={{ background: 'linear-gradient(135deg, rgba(59,130,246,0.05), rgba(16,185,129,0.05))' }}
       >
         <div className="relative flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-xl">
-              <Shield className="w-7 h-7 text-white" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-xl shrink-0">
+              <Shield className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-white flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-black text-white flex flex-wrap items-center gap-2 sm:gap-3">
                  Paper Trading Engine
                  <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded-md uppercase tracking-widest font-bold border border-blue-500/20">
                     Active
                  </span>
               </h1>
-              <p className="text-zinc-400 text-sm mt-1">Virtual execution sandbox with 0ms latency and enforced risk guards.</p>
+              <p className="text-zinc-400 text-xs sm:text-sm mt-1">Virtual execution sandbox with 0ms latency and enforced risk guards.</p>
             </div>
           </div>
         </div>
@@ -80,14 +81,14 @@ export default function TradeSimulator() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Portfolio Panel */}
-          <div className="glass-panel p-6 border-t-2 border-t-emerald-500">
+          <div className="glass-panel p-5 sm:p-6 border-t-2 border-t-emerald-500">
              <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-4 flex items-center gap-2">
                <Activity size={16} className="text-emerald-500"/> Virtual Ledger
              </h3>
              <div className="space-y-6">
                 <div>
                    <p className="text-xs text-zinc-500 font-bold uppercase mb-1">Buying Power</p>
-                   <p className="text-3xl font-black text-white font-mono-data">₹{portfolio.balance.toLocaleString()}</p>
+                   <p className="text-2xl sm:text-3xl font-black text-white font-mono-data truncate">₹{portfolio.balance.toLocaleString()}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -103,7 +104,7 @@ export default function TradeSimulator() {
           </div>
 
           {/* Execution Panel */}
-          <div className="md:col-span-2 glass-panel p-6 border border-white/5">
+          <div className="md:col-span-2 glass-panel p-5 sm:p-6 border border-white/5">
               <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 flex items-center gap-2">
                  <Zap size={16} className="text-amber-500"/> Simulator Orderbook
               </h3>
@@ -128,18 +129,18 @@ export default function TradeSimulator() {
                  </div>
               </div>
               
-              <div className="flex gap-4 mt-8">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8">
                  <button 
                     onClick={() => handleExecutePaperTrade('BUY')}
                     disabled={isPlacing}
-                    className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 rounded-xl shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center gap-2"
+                    className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 sm:py-4 rounded-xl shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
                  >
                     {isPlacing ? <RefreshCw className="animate-spin" size={18} /> : 'SIMULATE BUY'}
                  </button>
                  <button 
                     onClick={() => handleExecutePaperTrade('SELL')}
                     disabled={isPlacing}
-                    className="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-black py-4 rounded-xl shadow-lg shadow-rose-900/20 transition-all flex items-center justify-center gap-2"
+                    className="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-black py-3.5 sm:py-4 rounded-xl shadow-lg shadow-rose-900/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
                  >
                     {isPlacing ? <RefreshCw className="animate-spin" size={18} /> : 'SIMULATE SELL'}
                  </button>

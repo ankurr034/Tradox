@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="relative mt-16 border-t border-white/[0.04] bg-[#06060a]">
       {/* Ambient top glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
@@ -80,13 +80,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/[0.04] pt-4 sm:pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
+        <div className="border-t border-white/[0.04] pt-4 sm:pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-center sm:text-left">
           <p className="text-xs text-zinc-600 font-medium">
             © {currentYear} Tradox — Stock Trading & Intelligence System. Built by Ankur Rastogi.
           </p>
-          <div className="flex items-center gap-6 text-[10px] text-zinc-600 font-bold uppercase tracking-widest">
+          <div className="flex flex-wrap justify-center sm:justify-end items-center gap-2 sm:gap-6 text-[10px] text-zinc-600 font-bold uppercase tracking-widest">
             <span>Final Year Capstone Project</span>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <span>For Educational Use Only</span>
           </div>
         </div>
